@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Entre Bambalinas · CRM
 
-## Getting Started
+**Web:** https://entre-bambalinas-crm.vercel.app  ·  Todos los datos son inventados.
 
-First, run the development server:
+## El negocio y el problema
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Entre Bambalinas es una compañía de teatro musical donde jóvenes de 16 a 25 años, con y sin discapacidad intelectual, montan juntos un musical completo durante un curso (2025-26: *Mamma Mia*). La misma gente vuelve muchas veces: se apunta al casting, ensaya, viene a los ensayos abiertos, compra entradas para su familia. Pero cada cosa se apunta en un sitio distinto: el **formulario del casting** (Google Forms), las **hojas de firmas** de ensayos y talleres (en papel, sin email) y la **plataforma de entradas**. Sin una fuente única la compañía no sabe que la madre que compró seis entradas es la misma que firmó en el ensayo abierto, no ve quién está dejando de venir a los ensayos, no sabe qué participante trae más público y no sabe a quién puede escribir legalmente (hay menores que necesitan autorización de sus padres). Este CRM une las tres fuentes en **una ficha por persona**, con un identificador propio, sus permisos y todo lo que ha hecho.
+
+## El modelo en un dibujo
+
+```mermaid
+erDiagram
+  persona ||--o{ interaccion : "hace"
+  persona ||--o{ persona_fuente_link : "se formó a partir de"
+  persona ||--o{ participacion : "tiene rol en"
+  persona |o--o| persona : "merged_into (ID fusionado)"
+  persona_fuente_link }o--|| src_casting : "fila"
+  persona_fuente_link }o--|| src_asistencia : "fila"
+  persona_fuente_link }o--|| src_entradas : "fila"
+  persona_fuente_link }o--|| src_equipo : "fila"
+  espacio ||--o{ reserva_espacio : "se reserva"
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## La regla de identidad (en 5 líneas)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Mismo email** (limpio) y mismo nombre de pila → misma persona. Si el móvil es distinto, no (padre e hijo con el mismo nombre y email).
+2. **Sin email pero mismo móvil** (limpio) → misma persona.
+3. **Mismo móvil con otro email** → se fusiona y se marca para revisar; el ID perdedor sigue existiendo y apunta al ganador.
+4. **Solo coincide el nombre** → no se fusiona nunca: va a la cola de revisión.
+5. **Nada coincide** → persona nueva (o fila sin resolver si no tiene ningún dato).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+De **1.504 filas** de origen: 465 crearon persona, 72 se unieron por email, 918 por móvil, 15 por móvil con otro email (12 fichas fusionadas), 17 eran duplicados exactos, 9 van a revisión por nombre, 3 son personas solo con nombre y 5 no tienen ningún dato → **468 personas únicas**.
 
-## Learn More
+## Los 6 números de calidad
 
-To learn more about Next.js, take a look at the following resources:
+| Indicador | Valor |
+|---|---|
+| Personas con email usable | 408 de 468 (87,2 %) |
+| Personas con consentimiento | 277 de 468 (59,2 %) |
+| Filas que eran una persona ya existente | 1.022 de 1.504 (67,9 %) |
+| Filas sin resolver | 14 de 1.504 (0,9 %) |
+| Sin interacción en 24 meses | 0 de 468 (primera temporada) |
+| Sin ningún canal | 3 de 468 (0,6 %) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Los números de la web se calculan en vivo; estos son los del día de la entrega.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Qué construiría después
 
-## Deploy on Vercel
+- Pantalla para resolver la cola de revisión (fusionar / descartar con un clic).
+- Ofrecer algo a cambio del email en las hojas de firmas (hoy 53 visitantes solo tienen móvil).
+- Segunda edición: comparar si los participantes y el público repiten.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Técnico
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16 + Supabase (Postgres) + Vercel. SQL en `supabase/` (por orden), datos en `data/`, generador en `scripts/generar_datos.py`, carga en `scripts/cargar_datos.mjs`. Más detalle en `docs/`.
