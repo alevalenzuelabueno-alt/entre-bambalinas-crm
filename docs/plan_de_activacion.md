@@ -9,6 +9,14 @@
 - **Regla:** `{"top_gasto_pct": 10, "canal": "email"}` + siempre consentimiento.
 - **Acción:** acceso anticipado a las entradas del próximo musical. No cuesta nada y protege el margen.
 
+## Más segmentos guardados en la web
+- **Participantes en riesgo de abandono** (`{"tipo":"participantes","en_riesgo":true,"canal":"movil"}`): menos de 5 de los últimos 8 ensayos → llamada de la coordinación.
+- **Participantes embajadores** (`{"tipo":"participantes","embajador_min":5}`): han traído 5 o más entradas con su código → agradecimiento y protagonismo en la difusión.
+- **Público que repitió función** (`{"tipo":"publico","funciones_min":2}`): los más fans → preventa y encuesta.
+- **Candidatos no seleccionados**: invitación a la próxima convocatoria y a las áreas técnicas con pocas solicitudes.
+
+El constructor de segmentos cambia según a quién hables: a los participantes se les filtra por área, asistencia, riesgo, bajas o público que traen; al público por compras, funciones, gasto, código y canal de compra; a los candidatos por resultado, área de interés y cómo nos conocieron.
+
 ## Trigger de journey · Se abre la venta de la nueva función
 - **Evento:** el día que se abre la venta del próximo musical.
 - **Entran:** público, visitantes y candidatos que esta temporada vinieron a algo o compraron (etapa asistente o repetidor), con permiso y email.

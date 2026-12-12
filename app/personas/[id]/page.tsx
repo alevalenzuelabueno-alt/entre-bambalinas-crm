@@ -32,6 +32,7 @@ export default async function FichaPersona({ params }: { params: Promise<{ id: s
     supabase.from("persona").select("persona_id").eq("merged_into", pid),
     supabase.from("revision_pendiente").select("*").eq("persona_candidata_id", pid),
   ]);
+  const { data: perfil } = await supabase.from("persona_perfil").select("en_riesgo, ensayos_ultimas_8, num_funciones, vino_por_codigo, resultado_casting, como_nos_conociste").eq("persona_id", pid).maybeSingle();
 
   const campos: [string, ReactNode][] = [
     ["ID del CRM", `#${p.persona_id}`],
@@ -53,6 +54,9 @@ export default async function FichaPersona({ params }: { params: Promise<{ id: s
         ["Entradas compradas", m.num_entradas],
         ["Gasto total", eur(m.gasto_eur)],
         ["Entradas traídas con su código", m.entradas_traidas_con_su_codigo],
+        ...(p.rol_principal === "participante" ? [["Últimos 8 ensayos", `${perfil?.ensayos_ultimas_8 ?? 0} de 8${perfil?.en_riesgo ? " · ⚠ en riesgo" : ""}`] as [string, ReactNode]] : []),
+        ...(perfil?.resultado_casting ? [["Casting", `${perfil.resultado_casting} · nos conoció por ${perfil.como_nos_conociste}`] as [string, ReactNode]] : []),
+        ...(m.num_compras > 0 ? [["Funciones distintas", `${perfil?.num_funciones ?? 0}${perfil?.vino_por_codigo ? " · compró con código de participante" : ""}`] as [string, ReactNode]] : []),
         ["Primera interacción", fecha(m.primera_interaccion)],
         ["Última interacción", fecha(m.ultima_interaccion)],
       ]

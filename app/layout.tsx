@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 const links = [
   { href: "/", label: "Inicio" },
   { href: "/personas", label: "Personas" },
+  { href: "/analisis", label: "Análisis" },
   { href: "/segmentos", label: "Segmentos" },
   { href: "/calidad", label: "Calidad de datos" },
   { href: "/regla", label: "Regla de identidad" },

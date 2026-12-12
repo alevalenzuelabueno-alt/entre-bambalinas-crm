@@ -6,16 +6,27 @@ export const dynamic = "force-dynamic";
 
 const TRIGGER = { roles: ["publico", "visitante", "candidato"], etapas: ["asistente", "repetidor"], canal: "email" };
 
+const TIPO_LABEL: Record<string, string> = { participantes: "Participantes", publico: "Público y visitantes", candidatos: "Candidatos" };
+
 function describir(c: Record<string, unknown>) {
-  const partes: string[] = [];
-  if (Array.isArray(c.roles) && c.roles.length) partes.push(`rol: ${c.roles.join(", ")}`);
-  if (Array.isArray(c.etapas) && c.etapas.length) partes.push(`etapa: ${c.etapas.join(", ")}`);
-  if (c.compro !== undefined) partes.push(c.compro ? "ha comprado" : "no ha comprado");
-  if (c.evento_abierto !== undefined) partes.push(c.evento_abierto ? "vino a evento abierto" : "no vino a evento abierto");
-  if (c.gasto_min !== undefined) partes.push(`gasto ≥ ${c.gasto_min} €`);
-  if (c.top_gasto_pct !== undefined) partes.push(`top ${c.top_gasto_pct} % por gasto`);
-  partes.push(`canal: ${c.canal ?? "email"}`);
-  return partes.join(" · ");
+  const p: string[] = [];
+  const lista = (k: string, t: string) => { if (Array.isArray(c[k]) && (c[k] as unknown[]).length) p.push(`${t}: ${(c[k] as string[]).join(", ")}`); };
+  const tri = (k: string, si: string, no: string) => { if (c[k] !== undefined) p.push(c[k] ? si : no); };
+  if (c.tipo) p.push(TIPO_LABEL[c.tipo as string] ?? String(c.tipo));
+  lista("roles", "rol"); lista("etapas", "etapa"); lista("areas", "área"); lista("resultados", "resultado");
+  lista("areas_interes", "interés"); lista("canales_casting", "nos conoció por"); lista("canales_compra", "compra en");
+  if (c.asistencia_min !== undefined) p.push(`asistencia ≥ ${c.asistencia_min} %`);
+  if (c.asistencia_max !== undefined) p.push(`asistencia ≤ ${c.asistencia_max} %`);
+  tri("en_riesgo", "en riesgo", "no en riesgo"); tri("baja", "dados de baja", "activos");
+  if (c.embajador_min !== undefined) p.push(`ha traído ≥ ${c.embajador_min} entradas`);
+  tri("compro", "ha comprado", "no ha comprado"); tri("evento_abierto", "vino a evento abierto", "no vino a evento abierto");
+  if (c.funciones_min !== undefined) p.push(`≥ ${c.funciones_min} funciones`);
+  if (c.gasto_min !== undefined) p.push(`gasto ≥ ${c.gasto_min} €`);
+  if (c.top_gasto_pct !== undefined) p.push(`top ${c.top_gasto_pct} % por gasto`);
+  tri("por_codigo", "con código de participante", "sin código"); tri("menor", "menores", "mayores de edad");
+  tri("derechos_imagen", "con derechos de imagen", "sin derechos de imagen");
+  p.push(`canal: ${c.canal ?? "email"}`);
+  return p.join(" · ");
 }
 
 export default async function Segmentos() {
