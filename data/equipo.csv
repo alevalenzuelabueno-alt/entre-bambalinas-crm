@@ -1,0 +1,10 @@
+equipo_id,nombre,cargo,email,telefono,fecha_incorporacion,acepta_comunicaciones
+EQ-01,Ainhoa Herrera Torres,Coordinación general,ainhoa_herrera@example.org,692 002 997,01/09/2025,Sí
+EQ-02,Antonio Guerrero Sánchez,Dirección artística,antoniogue19@example.org,637 785 973,01/09/2025,Sí
+EQ-03,María Martínez Moreno,Dirección musical,maria.martinez@example.net,784 683 504,01/09/2025,Sí
+EQ-04,Álvaro Castillo Álvarez,Coreografía,alvaro.castillo@example.org,730 374 845,01/09/2025,Sí
+EQ-05,Claudia Rubio Martín,Ayudante de dirección,claudiarubio@example.com,662 493 279,01/09/2025,Sí
+EQ-06,Carlos Méndez Blanco,Producción y relación con PRODIS,carlosmendez@example.com,789 702 852,01/09/2025,Sí
+EQ-07,Miguel Serrano Sanz,Comunicación y difusión,miguelser65@example.com,642 415 468,01/09/2025,Sí
+EQ-08,Jorge Rubio López,Captación de fondos,jorgerub8@example.net,740 024 094,01/09/2025,Sí
+EQ-09,Bruno Hernández Ruiz,Accesibilidad e inclusión,bruno.hernandez13@example.org,650 501 714,01/09/2025,Sí

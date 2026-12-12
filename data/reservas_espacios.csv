@@ -1,0 +1,37 @@
+reserva_id,espacio_id,fecha,uso,cantidad,unidad,coste_eur
+RES-001,ESP-02,2025-10-25,Encuentro inicial,8,cesión,0
+RES-002,ESP-02,2025-10-26,Encuentro inicial,8,cesión,0
+RES-003,ESP-01,2025-11-15,Ensayo mensual,6,hora,84
+RES-004,ESP-01,2025-12-13,Ensayo mensual,6,hora,84
+RES-005,ESP-04,2026-01-17,Ensayo mensual,6,hora,108
+RES-006,ESP-02,2026-01-31,Taller abierto,5,cesión,0
+RES-007,ESP-04,2026-02-14,Ensayo mensual,6,hora,108
+RES-008,ESP-02,2026-02-28,Ensayo abierto,5,cesión,0
+RES-009,ESP-01,2026-03-07,Ensayo intensivo,4,hora,56
+RES-010,ESP-01,2026-03-08,Ensayo intensivo,4,hora,56
+RES-011,ESP-04,2026-03-14,Ensayo intensivo,4,hora,72
+RES-012,ESP-01,2026-03-15,Ensayo intensivo,4,hora,56
+RES-013,ESP-01,2026-03-21,Ensayo intensivo,4,hora,56
+RES-014,ESP-01,2026-03-22,Ensayo intensivo,4,hora,56
+RES-015,ESP-01,2026-03-28,Ensayo intensivo,4,hora,56
+RES-016,ESP-01,2026-03-29,Ensayo intensivo,4,hora,56
+RES-017,ESP-03,2026-04-04,Ensayo técnico,1,día,650
+RES-018,ESP-03,2026-04-05,Ensayo técnico,1,día,650
+RES-019,ESP-03,2026-04-11,Ensayo técnico,1,día,650
+RES-020,ESP-03,2026-04-12,Ensayo técnico,1,día,650
+RES-021,ESP-04,2026-04-18,Ensayo intensivo,4,hora,72
+RES-022,ESP-01,2026-04-19,Ensayo intensivo,4,hora,56
+RES-023,ESP-02,2026-04-25,Ensayo abierto,5,cesión,0
+RES-024,ESP-04,2026-05-02,Ensayo intensivo,4,hora,72
+RES-025,ESP-04,2026-05-03,Ensayo intensivo,4,hora,72
+RES-026,ESP-03,2026-05-09,Ensayo general,1,día,650
+RES-027,ESP-03,2026-05-16,Ensayo general,1,día,650
+RES-028,ESP-03,2026-05-23,Función,1,día,650
+RES-029,ESP-03,2026-05-24,Función,1,día,650
+RES-030,ESP-03,2026-05-30,Función,1,día,650
+RES-031,ESP-05,2025-12-01,Almacén escenografía,1,mes,95
+RES-032,ESP-05,2026-01-01,Almacén escenografía,1,mes,95
+RES-033,ESP-05,2026-02-01,Almacén escenografía,1,mes,95
+RES-034,ESP-05,2026-03-01,Almacén escenografía,1,mes,95
+RES-035,ESP-05,2026-04-01,Almacén escenografía,1,mes,95
+RES-036,ESP-05,2026-05-01,Almacén escenografía,1,mes,95

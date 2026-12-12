@@ -1,0 +1,6 @@
+espacio_id,empresa,tipo_espacio,contacto_nombre,contacto_email,contacto_telefono,tarifa_eur,unidad_tarifa
+ESP-01,Sala Bambú Estudios,Sala de ensayo con piano,Ana Belén Ortiz Prado,reservas@bambu-estudios.example.com,611 204 377,14,hora
+ESP-02,Centro Cultural Municipal La Alameda,Sala polivalente,Jorge Lafuente Ríos,cultura.alameda@example.org,699 418 520,0,cesión
+ESP-03,Auditorio Rialto Norte,Auditorio (estreno),Marisa Cuenca Vidal,programacion@rialtonorte.example.net,677 902 114,650,día
+ESP-04,Escuela de Danza Compás,Sala de baile,Iván Robles Mena,hola@compasdanza.example.com,644 773 019,18,hora
+ESP-05,Taller Escénico Tramoya Sur,Almacén y taller de escenografía,Pilar Gascón Ruiz,pilar@tramoyasur.example.org,622 590 846,95,mes

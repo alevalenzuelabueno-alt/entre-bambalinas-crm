@@ -1,0 +1,281 @@
+pedido_id,fecha_compra,nombre_comprador,email_comprador,telefono_opcional,funcion,entradas_general,entradas_reducida,importe_total_eur,codigo_promocional,canal_venta,acepta_newsletter
+PED-10001,2026-04-11 08:14,Adrian Gonzalez Carrasco,adriangon51@example.org,716557285,Función 2 · dom 24/05/2026 12:00,4,0,48,REF-0171,Web,No
+PED-10002,2026-04-11 08:33,Javier Flores Ferrer,JFLORES362@EXAMPLE.NET,,Función 2 · dom 24/05/2026 12:00,2,0,24,REF-0126,Web,No
+PED-10003,2026-04-11 12:57,Celia Ibanez Moreno,celia_ibanez@example.net,,Estreno · sáb 23/05/2026 19:00,3,0,36,,Web,No
+PED-10004,2026-04-11 16:59,Alvaro Castillo Alvarez,alvaro.castillo@example.org ,,Función 2 · dom 24/05/2026 12:00,2,0,24,,Web,No
+PED-10005,2026-04-11 21:27,ALEJANDRO DURÁN MORALES,alejandrodur31@example.net ,,Estreno · sáb 23/05/2026 19:00,2,2,40,,Web,No
+PED-10006,2026-04-12 11:03,David Ramírez Vega,david.ramirez54@example.net,,Estreno · sáb 23/05/2026 19:00,5,1,68,,Web,No
+PED-10007,2026-04-12 15:14,Raul Caballero Carrasco,raul.caballero55@example.com,757178472,Función 2 · dom 24/05/2026 12:00,8,0,96,REF-0126,Web,Sí
+PED-10008,2026-04-13 10:50,Nerea Ortega Cano,nerea_ortega@example.net,+34 797 781 584,Función 2 · dom 24/05/2026 12:00,0,2,16,REF-0181,Móvil,No
+PED-10009,2026-04-13 12:57,MAR RAMOS PRIETO,,,Estreno · sáb 23/05/2026 19:00,3,2,52,,Taquilla,No
+PED-10010,2026-04-13 20:35,Raúl Gallego,raulgallego@example.net ,651055574,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,No
+PED-10011,2026-04-13 21:09,Elena Rubio,ELENARUBIO@EXAMPLE.COM,643032214,Estreno · sáb 23/05/2026 19:00,0,2,16,,Móvil,Sí
+PED-10012,2026-04-14 16:41,JOSÉ GALLEGO GUERRERO,josegallego@example.net,,Función 2 · dom 24/05/2026 12:00,3,1,44,,Web,Sí
+PED-10013,2026-04-14 17:19,Antonio Molina Vidal,antoniomolina@exmaple.org,,Función 2 · dom 24/05/2026 12:00,4,0,48,,Móvil,No
+PED-10014,2026-04-15 15:05,Jimena Alonso Herrera,jimenaalo50@example.com,,Estreno · sáb 23/05/2026 19:00,5,0,60,,Móvil,Sí
+PED-10015,2026-04-15 16:32,IRENE FUENTES FLORES,irene.fuentes95@example.com,,Estreno · sáb 23/05/2026 19:00,4,0,48,,Web,Sí
+PED-10016,2026-04-16 21:54,Blanca Álvarez Santana,balvarez593@example.org,,Estreno · sáb 23/05/2026 19:00,2,0,24,REF-0032,Web,Sí
+PED-10017,2026-04-16 22:28,Aitana Caballero Méndez,aitana.caballero@example.org,,Estreno · sáb 23/05/2026 19:00,6,0,72,,Web,No
+PED-10018,2026-04-17 15:53,Bruno López Cabrera,bruno.lopez@example.com,,Función 3 · sáb 30/05/2026 19:00,1,2,28,REF-0091,Web,No
+PED-10019,2026-04-18 17:50,Nerea Márquez Cortés,nereamar71@example.com,,Función 2 · dom 24/05/2026 12:00,2,2,40,,Móvil,No
+PED-10020,2026-04-19 09:53,Lucía Campos,lucia.campos@example.org,0034705186029,Estreno · sáb 23/05/2026 19:00,4,0,48,,Web,Sí
+PED-10021,2026-04-19 16:24,Claudia Hernandez Gutierrez,claudia_hernandez@example.org,743886668,Estreno · sáb 23/05/2026 19:00,1,1,20,REF-0141,Móvil,No
+PED-10022,2026-04-19 22:47,MANUEL GARCÍA PRIETO,manuel.garcia@example.com,,Estreno · sáb 23/05/2026 19:00,4,0,48,REF-0091,Web,No
+PED-10023,2026-04-21 11:03,ÁLVARO GARRIDO GÓMEZ,alvarogarrido@example.com,,Función 3 · sáb 30/05/2026 19:00,2,0,24,,Web,Sí
+PED-10024,2026-04-21 12:22,Javier Ortiz Campos,javier_ortiz@example.com,,Función 2 · dom 24/05/2026 12:00,1,0,12,,Móvil,Sí
+PED-10025,2026-04-21 13:04,Julia Gallego,julia.gallego48@example.org,,Función 3 · sáb 30/05/2026 19:00,1,0,12,,Móvil,No
+PED-10026,2026-04-21 18:29,Cristina Gallego Pascual,cristina.gallego16@example.com,,Función 3 · sáb 30/05/2026 19:00,3,0,36,,Móvil,No
+PED-10027,2026-04-23 14:48,Javier Flores Ferrer,jflores362@example.net,,Estreno · sáb 23/05/2026 19:00,3,0,36,REF-0206,Web,No
+PED-10028,2026-04-23 16:26,Martin Cabrera Diez,martincab64@examlpe.com,617367512,Función 3 · sáb 30/05/2026 19:00,4,0,48,REF-0188,Móvil,Sí
+PED-10029,2026-04-23 16:38,Julia Gómez,julia.gomez93@example.net,634 055 087,Estreno · sáb 23/05/2026 19:00,2,1,32,,Web,No
+PED-10030,2026-04-23 20:29,Aitana Domínguez Prieto,aitana.dominguez13@example.net,,Función 2 · dom 24/05/2026 12:00,1,0,12,,Web,Sí
+PED-10031,2026-04-24 10:44,Carmen Muñoz Méndez,carmen.munoz47@example.net,,Función 2 · dom 24/05/2026 12:00,7,1,92,,Web,No
+PED-10032,2026-04-24 11:03,Elena Ibáñez Caballero,elenaibanez@examlpe.net,702-718-615,Estreno · sáb 23/05/2026 19:00,4,0,48,REF-0039,Móvil,No
+PED-10033,2026-04-24 18:11,LUCÍA FERRER PRIETO,Lucia.ferrer@example.org,,Estreno · sáb 23/05/2026 19:00,1,0,12,,Móvil,No
+PED-10034,2026-04-25 09:58,Martín Blanco Castro,martinblanco@example.com ,,Función 2 · dom 24/05/2026 12:00,1,0,12,ref0026,Móvil,Sí
+PED-10035,2026-04-25 12:43,Oscar Sanz Delgado,oscar_sanz@exmaple.net,628-940-285,Función 3 · sáb 30/05/2026 19:00,1,0,12,,Web,No
+PED-10036,2026-04-25 17:58,Antonio Peña,ANTONIO.PENA96@EXAMPLE.ORG,,Estreno · sáb 23/05/2026 19:00,5,0,60,REF-0126,Web,Sí
+PED-10037,2026-04-25 20:04,Teresa Herrera Martinez,teresa.herrera7@example.com,,Función 2 · dom 24/05/2026 12:00,1,0,12,,Móvil,No
+PED-10038,2026-04-26 08:38,Andrea Caballero Calvo,andrea.caballero@example.org,,Función 2 · dom 24/05/2026 12:00,1,0,12,,Web,Sí
+PED-10039,2026-04-26 08:45,Manuel Garrido Hidalgo,manuel.garrido68@example.com,,Función 3 · sáb 30/05/2026 19:00,2,0,24,,Web,No
+PED-10040,2026-04-26 15:54,CRISTINA DELGADO LORENZO,cristina_delgado@example.com,749068179,Función 2 · dom 24/05/2026 12:00,0,2,16,,Web,No
+PED-10041,2026-04-26 18:51,Lara Martínez Sánchez,lara.martinez@example.net,,Función 3 · sáb 30/05/2026 19:00,0,2,16,,Móvil,No
+PED-10042,2026-04-26 20:28,Marta Herrera Torres,,771900167,Estreno · sáb 23/05/2026 19:00,1,0,12,,Taquilla,No
+PED-10043,2026-04-27 21:41,Andrea Giménez Gallego,andrea.gimenez@example.org,,Función 2 · dom 24/05/2026 12:00,2,0,24,,Web,No
+PED-10044,2026-04-28 21:12,DANIEL LÓPEZ VÁZQUEZ,daniel.lopez60@example.com,607 116 644,Estreno · sáb 23/05/2026 19:00,2,2,40,,Móvil,Sí
+PED-10045,2026-04-29 18:12,Andrea Caballero Calvo,andrea.caballero@example.org,,Estreno · sáb 23/05/2026 19:00,1,0,12,,Móvil,Sí
+PED-10046,2026-04-30 11:41,Julia Gomez Prieto,Julia.gomez93@example.net,,Estreno · sáb 23/05/2026 19:00,1,2,28,REF-0065,Web,Sí
+PED-10047,2026-05-01 09:15,Blanca Reyes,Blanca_reyes@example.net,,Función 2 · dom 24/05/2026 12:00,3,0,36,,Móvil,Sí
+PED-10048,2026-05-01 11:45,Carmen Díaz Aguilar,carmendia27@example.com,+34 737 356 283,Estreno · sáb 23/05/2026 19:00,2,0,24,,Web,No
+PED-10049,2026-05-01 17:35,Alejandro Fernandez Ramos,alejandro.fernandez@example.net ,643556838,Función 2 · dom 24/05/2026 12:00,2,1,32,REF-0181,Web,Sí
+PED-10050,2026-05-01 20:08,Fernando Vidal Munoz,fernando.vidal16@example.org,+34 683 164 140,Función 2 · dom 24/05/2026 12:00,2,0,24,REF-0194,Web,No
+PED-10051,2026-05-01 21:04,Manuel Ruiz Gonzalez,manuel_ruiz@example.net,,Función 2 · dom 24/05/2026 12:00,1,0,12,,Móvil,Sí
+PED-10052,2026-05-02 10:15,Gonzalo Castillo Hidalgo,gonzalo.castillo@example.net,,Estreno · sáb 23/05/2026 19:00,1,0,12,REF-0027,Web,Sí
+PED-10053,2026-05-02 17:16,ANDRÉS PÉREZ RAMOS,andresper35@example.org,,Estreno · sáb 23/05/2026 19:00,2,0,24,,Web,Sí
+PED-10054,2026-05-03 10:36,Bruno Lopez Cabrera,bruno.lopez@example.com,,Función 3 · sáb 30/05/2026 19:00,1,0,12,REF-0160,Web,No
+PED-10055,2026-05-03 12:28,Jorge Medina,jorge.medina50@example.net ,+34 726 001 202,Estreno · sáb 23/05/2026 19:00,2,0,24,,Web,No
+PED-10056,2026-05-05 09:36,Hugo Rubio Santos,Hugorub52@example.org,,Estreno · sáb 23/05/2026 19:00,1,0,12,REF-0194,Web,No
+PED-10057,2026-05-05 13:13,NOA GIL CRUZ,ngil422@example.org,,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,No
+PED-10058,2026-05-05 16:56,Carlos Méndez Blanco,carlosmendez@example.com,789-702-852,Estreno · sáb 23/05/2026 19:00,3,0,36,,Web,No
+PED-10059,2026-05-05 23:21,Íñigo Rubio Sánchez,Inigorub7@example.com,,Función 3 · sáb 30/05/2026 19:00,0,2,16,,Web,No
+PED-10060,2026-05-06 20:53,Diego López,diego.lopez82@example.com,,Función 3 · sáb 30/05/2026 19:00,2,1,32,ref0108,Web,Sí
+PED-10061,2026-05-06 22:55,Valeria Castro Vega,valeria.castro57@example.com,,Función 2 · dom 24/05/2026 12:00,3,0,36,ref0200,Web,Sí
+PED-10062,2026-05-07 11:55,DANIEL LÓPEZ VÁZQUEZ,daniel.lopez60@example.com,,Función 2 · dom 24/05/2026 12:00,2,0,24,,Móvil,Sí
+PED-10062,2026-05-07 11:55,DANIEL LÓPEZ VÁZQUEZ,daniel.lopez60@example.com,,Función 2 · dom 24/05/2026 12:00,2,0,24,,Móvil,Sí
+PED-10063,2026-05-07 12:47,Víctor Durán Ruiz,vduran646@example.com,,Estreno · sáb 23/05/2026 19:00,3,1,44,ref0065,Móvil,Sí
+PED-10064,2026-05-07 17:50,Raul Garcia Prieto,Raul.garcia48@example.net,,Función 3 · sáb 30/05/2026 19:00,4,2,64,,Web,No
+PED-10065,2026-05-08 09:02,Javier Prieto Ramírez,javierpri92@example.org,0034606428031,Función 2 · dom 24/05/2026 12:00,1,0,12,,Web,No
+PED-10066,2026-05-08 18:48,Olivia Alonso Cruz,Olivia.alonso8@example.org,,Estreno · sáb 23/05/2026 19:00,4,0,48,,Web,Sí
+PED-10067,2026-05-08 23:55,Iker Iglesias,iker.iglesias26@example.net ,799295363,Función 2 · dom 24/05/2026 12:00,3,1,44,,Web,Sí
+PED-10068,2026-05-09 10:03,Beatriz Álvarez,beatriz.alvarez@example.com,,Estreno · sáb 23/05/2026 19:00,1,0,12,REF-0188,Web,No
+PED-10069,2026-05-09 13:14,Oscar Serrano Nunez,,,Estreno · sáb 23/05/2026 19:00,3,0,36,,Taquilla,No
+PED-10070,2026-05-09 22:50,Olivia Rubio Prieto,OLIVIA.RUBIO98@EXAMPLE.NET,,Estreno · sáb 23/05/2026 19:00,1,0,12,REF-0160,Web,Sí
+PED-10071,2026-05-10 08:31,Elena Campos Sanchez,ELENA_CAMPOS@EXAMPLE.ORG,,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,No
+PED-10072,2026-05-10 08:41,Olivia Romero Cabrera,olivia_romero@example.com ,626449541,Estreno · sáb 23/05/2026 19:00,1,0,12,,Móvil,Sí
+PED-10073,2026-05-10 08:55,Luis Navarro Hidalgo,Luisnavarro@example.com,,Estreno · sáb 23/05/2026 19:00,6,0,72,,Web,No
+PED-10074,2026-05-10 14:45,Antonio Pérez Cruz,antonio.perez46@example.net,,Estreno · sáb 23/05/2026 19:00,5,1,68,,Móvil,Sí
+PED-10075,2026-05-10 15:22,Claudia Hidalgo Pascual,claudiahidalgo@example.com,,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,No
+PED-10076,2026-05-10 18:30,Blanca Lozano Lorenzo,blanca.lozano79@example.com,,Función 2 · dom 24/05/2026 12:00,1,1,20,,Web,No
+PED-10077,2026-05-10 18:40,Mar Torres Garcia,martorres@example.org,,Estreno · sáb 23/05/2026 19:00,2,0,24,REF-0026,Web,Sí
+PED-10078,2026-05-10 18:42,Valeria Díaz,valeria.diaz@example.com,,Estreno · sáb 23/05/2026 19:00,4,0,48,,Web,Sí
+PED-10079,2026-05-10 22:42,Adriana Rubio,adriana_rubio@example.com,669-390-948,Estreno · sáb 23/05/2026 19:00,2,0,24,,Web,No
+PED-10080,2026-05-10 22:53,JULIA HERRERO RODRÍGUEZ,julia_herrero@example.com,,Estreno · sáb 23/05/2026 19:00,8,0,96,REF-0065,Móvil,Sí
+PED-10081,2026-05-10 23:34,Valeria Ramirez Munoz,valeria.ramirez46@example.com,662 894 392,Función 2 · dom 24/05/2026 12:00,2,2,40,ref0148,Móvil,No
+PED-10082,2026-05-11 10:53,Bruno Cano Nunez,bruno.cano62@example.net,753125978,Estreno · sáb 23/05/2026 19:00,2,0,24,,Móvil,No
+PED-10083,2026-05-11 10:58,Tomás Pascual Muñoz,tomas.pascual59@example.com,,Función 2 · dom 24/05/2026 12:00,1,0,12,REF-0141,Móvil,No
+PED-10084,2026-05-11 17:52,ANDRÉS CAMPOS MORALES,andrescampos@example.org,,Estreno · sáb 23/05/2026 19:00,2,1,32,REF-0039,Web,No
+PED-10085,2026-05-11 20:15,MAR LORENZO CASTILLO,marlor65@example.org ,,Función 2 · dom 24/05/2026 12:00,2,0,24,REF-0016,Móvil,Sí
+PED-10086,2026-05-11 21:50,Gonzalo Torres,gonzalotor68@example.org,783-753-133,Estreno · sáb 23/05/2026 19:00,4,0,48,,Web,Sí
+PED-10087,2026-05-12 16:06,Andrea Cortes Castro,andrea_cortes@example.com,,Función 3 · sáb 30/05/2026 19:00,2,0,24,,Web,Sí
+PED-10088,2026-05-12 19:07,Blanca Ortega Jiménez,blanca.ortega@example.com,,Estreno · sáb 23/05/2026 19:00,8,0,96,,Móvil,Sí
+PED-10089,2026-05-12 20:36,Valeria Diaz Perez,valeria.diaz@example.com,+34 799 805 736,Función 2 · dom 24/05/2026 12:00,2,1,32,,Web,No
+PED-10090,2026-05-12 21:12,Manuel Marín,mmarin601@example.com,,Estreno · sáb 23/05/2026 19:00,1,1,20,,Web,No
+PED-10091,2026-05-12 21:43,JOSÉ LOZANO GONZÁLEZ,joselozano@example.com,748020086,Estreno · sáb 23/05/2026 19:00,1,0,12,,Móvil,No
+PED-10092,2026-05-12 22:08,Izan Torres,itorres57@example.net,717-186-170,Función 2 · dom 24/05/2026 12:00,6,2,88,REF-0152,Móvil,No
+PED-10093,2026-05-12 23:29,Paula Fuentes Diaz,paula_fuentes@example.org,,Función 2 · dom 24/05/2026 12:00,6,0,72,,Web,No
+PED-10094,2026-05-12 23:33,Víctor Domínguez Sánchez,victordominguez@example.net,657138605,Función 2 · dom 24/05/2026 12:00,2,0,24,REF-0026,Web,Sí
+PED-10095,2026-05-13 08:38,Elena Ibanez Caballero,elenaibanez@example.net,,Función 2 · dom 24/05/2026 12:00,5,1,68,REF-0039,Móvil,Sí
+PED-10096,2026-05-13 08:48,Aitana Lorenzo Santos,,794 168 370,Estreno · sáb 23/05/2026 19:00,3,1,44,REF-0174,Taquilla,No
+PED-10097,2026-05-13 14:06,ADRIÁN DOMÍNGUEZ GONZÁLEZ,adriandom24@example.net ,,Función 2 · dom 24/05/2026 12:00,1,1,20,REF-0194,Web,No
+PED-10098,2026-05-13 15:22,Miguel Gallego,miguelgal76@example.org,,Estreno · sáb 23/05/2026 19:00,1,1,20,,Web,Sí
+PED-10099,2026-05-13 19:18,Íñigo Vidal Caballero,inigovidal@example.com,,Estreno · sáb 23/05/2026 19:00,2,2,40,,Web,No
+PED-10100,2026-05-14 08:30,IZAN SERRANO DÍAZ,izan.serrano@example.com,622 502 152,Estreno · sáb 23/05/2026 19:00,3,0,36,,Web,No
+PED-10101,2026-05-14 10:31,Pilar Rubio Rodríguez,pilar.rubio@example.org,719 325 827,Estreno · sáb 23/05/2026 19:00,2,0,24,,Web,No
+PED-10102,2026-05-14 10:51,Hugo Carrasco,HUGO_CARRASCO@EXAMPLE.ORG,,Función 2 · dom 24/05/2026 12:00,0,2,16,,Web,No
+PED-10103,2026-05-14 13:41,PAULA NÚÑEZ RODRÍGUEZ,paula.nunez48@example.org,,Función 2 · dom 24/05/2026 12:00,4,0,48,,Web,No
+PED-10104,2026-05-14 17:59,Marcos Hernández,marcosher54@example.net,,Función 3 · sáb 30/05/2026 19:00,3,1,44,,Móvil,No
+PED-10105,2026-05-14 18:20,Paula Méndez Hernández,paula.mendez@example.org,,Estreno · sáb 23/05/2026 19:00,2,0,24,REF-0143,Web,Sí
+PED-10106,2026-05-14 21:40,Lucas Gómez Sanz,Lucas.gomez@example.org,,Función 2 · dom 24/05/2026 12:00,5,0,60,,Web,No
+PED-10107,2026-05-15 08:07,Víctor Reyes Ferrer,victor.reyes@example.org,707372799,Estreno · sáb 23/05/2026 19:00,1,0,12,,Móvil,Sí
+PED-10108,2026-05-15 09:47,Irene Flores Lorenzo,iflores772@example.net,,Función 2 · dom 24/05/2026 12:00,4,1,56,,Móvil,Sí
+PED-10109,2026-05-15 10:47,Héctor Santana,hector_santana@example.org,,Estreno · sáb 23/05/2026 19:00,2,2,40,,Web,No
+PED-10109,2026-05-15 10:47,Héctor Santana,hector_santana@example.org,,Estreno · sáb 23/05/2026 19:00,2,2,40,,Web,No
+PED-10110,2026-05-15 10:50,Lara Cabrera Gil,,,Estreno · sáb 23/05/2026 19:00,2,2,40,,Taquilla,No
+PED-10111,2026-05-15 11:48,IZAN MORALES TORRES,izan.morales@example.org,731211119,Función 2 · dom 24/05/2026 12:00,4,0,48,REF-0039,Web,Sí
+PED-10112,2026-05-15 15:10,MAR ORTEGA MUÑOZ,mortega639@example.com,0034753325719,Estreno · sáb 23/05/2026 19:00,1,1,20,,Móvil,Sí
+PED-10113,2026-05-15 22:44,Joel Castillo Nieto,joelcastillo@example.com,,Estreno · sáb 23/05/2026 19:00,2,0,24,,Web,No
+PED-10114,2026-05-16 08:43,Nerea Díaz,nerea.diaz25@example.net,,Función 2 · dom 24/05/2026 12:00,3,0,36,REF-0126,Web,Sí
+PED-10115,2026-05-16 11:59,Marcos Herrera,MHERRERA789@EXAMPLE.ORG,,Función 3 · sáb 30/05/2026 19:00,1,0,12,,Móvil,No
+PED-10116,2026-05-16 13:05,Candela Carrasco,candela.carrasco@example.org ,657669467,Función 3 · sáb 30/05/2026 19:00,1,1,20,REF-0039,Móvil,No
+PED-10117,2026-05-16 13:34,Claudia Hidalgo Pascual,Claudiahidalgo@example.com,710193365,Función 3 · sáb 30/05/2026 19:00,1,0,12,,Web,Sí
+PED-10118,2026-05-16 15:05,Álvaro González Herrera,agonzalez504@example.net,,Función 3 · sáb 30/05/2026 19:00,2,2,40,,Móvil,Sí
+PED-10118,2026-05-16 15:05,Álvaro González Herrera,agonzalez504@example.net,,Función 3 · sáb 30/05/2026 19:00,2,2,40,,Móvil,Sí
+PED-10119,2026-05-16 15:53,Blanca Cruz Nieto,blanca_cruz@example.org,,Función 3 · sáb 30/05/2026 19:00,1,0,12,,Web,No
+PED-10120,2026-05-16 16:24,,,615-917-240,Función 2 · dom 24/05/2026 12:00,6,0,72,REF-0105,Taquilla,No
+PED-10121,2026-05-16 20:03,Laura Herrero,LAURA.HERRERO17@EXAMPLE.ORG,,Función 2 · dom 24/05/2026 12:00,2,2,40,ref0057,Web,No
+PED-10122,2026-05-16 23:06,MAR ÁLVAREZ MARTÍNEZ,mar.alvarez20@example.com,,Estreno · sáb 23/05/2026 19:00,4,1,56,REF-0012,Web,No
+PED-10123,2026-05-17 08:23,Antonio Medina,antonio.medina71@example.net,,Función 3 · sáb 30/05/2026 19:00,2,0,24,,Web,No
+PED-10124,2026-05-17 08:50,Julia Vega Lozano,JULIAVEG11@EXAMPLE.ORG,659 17 32 60,Función 3 · sáb 30/05/2026 19:00,0,2,16,ref0140,Web,No
+PED-10125,2026-05-17 10:28,Víctor Díaz López,victor.diaz@example.com,,Función 2 · dom 24/05/2026 12:00,0,2,16,,Web,No
+PED-10126,2026-05-17 13:01,Angela Fuentes Cano,angelafuentes@example.net,,Función 2 · dom 24/05/2026 12:00,3,0,36,,Móvil,Sí
+PED-10127,2026-05-17 13:15,Leo Montero Marin,leo.montero@example.com,,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,Sí
+PED-10128,2026-05-17 14:25,Ángela Gutiérrez Medina,angelagut96@example.net ,,Función 2 · dom 24/05/2026 12:00,3,0,36,ref0206,Móvil,Sí
+PED-10129,2026-05-17 16:14,Pablo Alonso Hernandez,pabloalo38@example.net,,Función 3 · sáb 30/05/2026 19:00,4,2,64,,Web,No
+PED-10130,2026-05-17 17:53,Valeria Castro,valeria.castro57@example.com,,Función 2 · dom 24/05/2026 12:00,4,0,48,REF-0027,Web,Sí
+PED-10131,2026-05-18 09:05,CLAUDIA RUBIO MARTÍN,claudiarubio@example.com,,Función 3 · sáb 30/05/2026 19:00,1,0,12,,Móvil,Sí
+PED-10132,2026-05-18 09:29,JULIA CASTILLO MÉNDEZ,juliacastillo@example.net,721 905 271,Estreno · sáb 23/05/2026 19:00,3,0,36,,Móvil,No
+PED-10133,2026-05-18 13:49,Lucía Gallego Álvarez,Lgallego175@example.org,,Función 2 · dom 24/05/2026 12:00,3,0,36,,Web,No
+PED-10134,2026-05-18 15:01,Marta Hernandez Cortes,marta_hernandez@example.net ,,Función 2 · dom 24/05/2026 12:00,3,1,44,,Web,No
+PED-10135,2026-05-18 15:54,Marta Moreno,MMORENO175@EXAMPLE.NET,671927243,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,No
+PED-10136,2026-05-18 19:54,Lola Castro,lolacas65@example.com,,Función 2 · dom 24/05/2026 12:00,2,0,24,,Web,No
+PED-10137,2026-05-18 20:46,Fernando Reyes,fernandoreyes@example.com,614 22 50 63,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,No
+PED-10138,2026-05-18 21:16,Samuel Rubio,samuel_rubio@example.org,685-927-516,Función 2 · dom 24/05/2026 12:00,2,1,32,REF-0039,Web,No
+PED-10139,2026-05-18 21:28,Rubén Vidal,ruben.vidal92@example.net,,Función 2 · dom 24/05/2026 12:00,3,2,52,,Móvil,No
+PED-10140,2026-05-18 21:45,LEO MARÍN SANTANA,leo.marin52@example.org,,Función 2 · dom 24/05/2026 12:00,4,0,48,,Móvil,No
+PED-10141,2026-05-18 21:52,Diego Gallego,dgallego582@example.net ,,Función 3 · sáb 30/05/2026 19:00,1,1,20,,Móvil,No
+PED-10142,2026-05-18 23:44,Diego Cruz Muñoz,Diego.cruz99@example.net,775714744,Función 2 · dom 24/05/2026 12:00,5,1,68,,Móvil,Sí
+PED-10143,2026-05-19 09:05,Andrés Flores,andres_flores@example.net,,Estreno · sáb 23/05/2026 19:00,2,0,24,,Web,No
+PED-10144,2026-05-19 09:35,María Ortiz,Mariaort41@example.net,,Estreno · sáb 23/05/2026 19:00,3,1,44,REF-0027,Web,No
+PED-10145,2026-05-19 11:52,Martina Iglesias Blanco,martina_iglesias@example.com,,Función 3 · sáb 30/05/2026 19:00,2,0,24,,Web,No
+PED-10146,2026-05-19 12:13,Paula Moreno,PAULAMORENO@EXAMPLE.COM,610 435 890,Estreno · sáb 23/05/2026 19:00,1,0,12,REF-0065,Web,No
+PED-10147,2026-05-19 19:12,Gonzalo Santos,gsantos604@example.org,,Estreno · sáb 23/05/2026 19:00,1,1,20,,Móvil,Sí
+PED-10148,2026-05-19 19:54,Óscar Navarro,oscar_navarro@example.org,685 36 71 73,Función 3 · sáb 30/05/2026 19:00,1,0,12,,Web,Sí
+PED-10149,2026-05-19 19:55,David Prieto,david.prieto@example.net,,Estreno · sáb 23/05/2026 19:00,2,0,24,,Móvil,No
+PED-10150,2026-05-19 20:17,MAR RUIZ CASTILLO,mar_ruiz@example.org,,Estreno · sáb 23/05/2026 19:00,0,2,16,,Web,Sí
+PED-10151,2026-05-19 21:03,IKER VEGA PRIETO,ikervega@example.com,,Función 3 · sáb 30/05/2026 19:00,3,0,36,,Móvil,Sí
+PED-10152,2026-05-19 21:33,Carmen Gomez Gil,cgomez421@example.com,,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,No
+PED-10153,2026-05-19 22:23,Daniela Vidal Gil,daniela_vidal@example.org,,Función 2 · dom 24/05/2026 12:00,1,0,12,,Web,Sí
+PED-10154,2026-05-19 22:43,Rodrigo Hidalgo,rodrigo.hidalgo86@example.net,741835081,Estreno · sáb 23/05/2026 19:00,6,0,72,REF-0012,Web,No
+PED-10155,2026-05-19 22:45,Rodrigo Reyes Medina,Rodrigo.reyes33@example.org,676412974,Función 2 · dom 24/05/2026 12:00,3,1,44,REF-0181,Web,Sí
+PED-10156,2026-05-20 09:23,Lucía Díaz,lucia.diaz@example.org ,661398265,Estreno · sáb 23/05/2026 19:00,1,1,20,,Móvil,No
+PED-10156,2026-05-20 09:23,Lucía Díaz,lucia.diaz@example.org ,661398265,Estreno · sáb 23/05/2026 19:00,1,1,20,,Móvil,No
+PED-10157,2026-05-20 11:42,Jose Jimenez Garrido,Jose.jimenez64@example.org,605 951 747,Función 2 · dom 24/05/2026 12:00,4,0,48,REF-0039,Web,No
+PED-10158,2026-05-20 12:02,David Caballero,David.caballero@example.net,,Función 3 · sáb 30/05/2026 19:00,2,0,24,,Web,No
+PED-10159,2026-05-20 12:38,IRENE MORENO GÓMEZ,irene_moreno@example.net,796 355 565,Función 2 · dom 24/05/2026 12:00,4,0,48,REF-0148,Web,No
+PED-10160,2026-05-20 15:52,MARTINA GÓMEZ ALONSO,martina_gomez@example.com,,Estreno · sáb 23/05/2026 19:00,3,0,36,,Web,No
+PED-10161,2026-05-20 16:46,Raúl Jiménez Cortés,rauljim56@example.com,,Estreno · sáb 23/05/2026 19:00,1,0,12,REF-0152,Web,Sí
+PED-10162,2026-05-20 18:14,Martina Leon Marquez,martina_leon@example.com,,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,No
+PED-10163,2026-05-20 18:15,SERGIO LEÓN DOMÍNGUEZ,sergio.leon5@example.org ,,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,No
+PED-10164,2026-05-20 18:53,Teresa Serrano Marquez,Teresa.serrano@example.net,,Función 3 · sáb 30/05/2026 19:00,2,1,32,,Web,No
+PED-10165,2026-05-20 19:39,Carmen Santos,carmensantos@example.org,737 90 00 95,Estreno · sáb 23/05/2026 19:00,2,1,32,,Móvil,Sí
+PED-10166,2026-05-20 20:12,Fernando Cano Molina,fernandocano@example.net,751 262 946,Función 2 · dom 24/05/2026 12:00,1,0,12,REF-0057,Móvil,Sí
+PED-10167,2026-05-20 21:26,Íñigo Cruz Gil,inigo.cruz@example.com,,Función 2 · dom 24/05/2026 12:00,2,0,24,,Móvil,Sí
+PED-10168,2026-05-20 21:33,María Delgado Santana,mdelgado332@example.net,,Estreno · sáb 23/05/2026 19:00,3,0,36,,Móvil,Sí
+PED-10169,2026-05-20 21:33,MARTÍN BLANCO CASTRO,martinblanco@example.com ,+34 776 366 831,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,No
+PED-10170,2026-05-20 22:01,PABLO DÍAZ MORENO,pdiaz446@example.com,643426246,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,Sí
+PED-10171,2026-05-20 23:02,Manuel Gutiérrez,manuelgutierrez@example.com,672084951,Función 3 · sáb 30/05/2026 19:00,1,0,12,ref0032,Web,Sí
+PED-10172,2026-05-20 23:43,Tomás Durán,TOMAS.DURAN43@EXAMPLE.NET,784 954 231,Estreno · sáb 23/05/2026 19:00,2,0,24,,Web,No
+PED-10173,2026-05-21 08:40,Rocio Ibanez Cano,rocio.ibanez86@example.net,797837689,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,Sí
+PED-10174,2026-05-21 09:28,Lola Herrera,lola.herrera@example.net,,Estreno · sáb 23/05/2026 19:00,5,0,60,,Web,No
+PED-10174,2026-05-21 09:28,Lola Herrera,lola.herrera@example.net,,Estreno · sáb 23/05/2026 19:00,5,0,60,,Web,No
+PED-10175,2026-05-21 09:44,Carlos Ibáñez,carlos.ibanez@example.net,,Función 2 · dom 24/05/2026 12:00,1,1,20,,Móvil,No
+PED-10176,2026-05-21 11:34,Álvaro Castro,alvarocas81@example.net,,Función 2 · dom 24/05/2026 12:00,4,0,48,,Móvil,No
+PED-10177,2026-05-21 12:36,Iker Santana,iker_santana@example.net,,Función 2 · dom 24/05/2026 12:00,1,1,20,,Web,Sí
+PED-10178,2026-05-21 13:55,Ángela Cruz Peña,angelacru22@example.com,,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,No
+PED-10179,2026-05-21 13:58,Irene Hernández Ramos,Irenehernandez@example.org,602238696,Función 2 · dom 24/05/2026 12:00,2,0,24,,Web,Sí
+PED-10180,2026-05-21 16:03,Jorge Sanz,Jsanz693@example.org,,Estreno · sáb 23/05/2026 19:00,2,0,24,,Web,Sí
+PED-10181,2026-05-21 16:39,Alba Sanz Diaz,ALBASANZ@EXAMPLE.NET,,Estreno · sáb 23/05/2026 19:00,1,1,20,,Web,No
+PED-10182,2026-05-21 18:26,Nicolás Navarro Ibáñez,nicolas.navarro@example.org,,Estreno · sáb 23/05/2026 19:00,1,0,12,REF-0174,Móvil,Sí
+PED-10183,2026-05-21 20:06,Sofía Gómez,sofia.gomez8@example.org,,Estreno · sáb 23/05/2026 19:00,3,2,52,,Móvil,No
+PED-10184,2026-05-21 20:57,Rubén Vidal Martínez,Ruben.vidal92@example.net,+34 777 976 565,Estreno · sáb 23/05/2026 19:00,5,0,60,,Web,No
+PED-10185,2026-05-21 22:59,José Jiménez Garrido,jose.jimenez64@example.org,,Estreno · sáb 23/05/2026 19:00,3,0,36,,Web,Sí
+PED-10186,2026-05-22 08:12,ADRIÁN MARTÍNEZ RAMOS,Adrianmar71@example.org,770 874 074,Estreno · sáb 23/05/2026 19:00,2,0,24,,Web,No
+PED-10187,2026-05-22 08:19,NOA HERRERO BLANCO,noa.herrero@example.org,,Estreno · sáb 23/05/2026 19:00,2,1,32,,Móvil,Sí
+PED-10188,2026-05-22 08:27,Ángela Cortés,angelacor8@example.com,,Estreno · sáb 23/05/2026 19:00,2,0,24,,Web,Sí
+PED-10189,2026-05-22 08:37,Alba Montero,alba.montero28@example.com,799 315 311,Función 3 · sáb 30/05/2026 19:00,2,0,24,,Web,Sí
+PED-10190,2026-05-22 09:50,Luis Ruiz Leon,LUISRUIZ@EXAMPLE.NET,,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,Sí
+PED-10191,2026-05-22 10:24,Fernando Herrera Aguilar,fernandoherrera@example.org,,Estreno · sáb 23/05/2026 19:00,1,0,12,REF-0188,Web,No
+PED-10192,2026-05-22 10:55,Noa Dominguez Navarro,NOA.DOMINGUEZ@EXAMPLE.COM,765 054 344,Función 2 · dom 24/05/2026 12:00,0,2,16,,Web,Sí
+PED-10193,2026-05-22 11:39,Martina Hernandez Santos,martinahernandez@example.org,,Estreno · sáb 23/05/2026 19:00,0,2,16,,Web,No
+PED-10194,2026-05-22 13:26,Samuel Campos Lozano,samuel.campos@example.org ,,Función 2 · dom 24/05/2026 12:00,2,0,24,ref0194,Web,No
+PED-10195,2026-05-22 14:10,Iker Iglesias Suárez,beatriz_iglesias@example.com,655 760 496,Función 2 · dom 24/05/2026 12:00,0,2,16,,Web,Sí
+PED-10196,2026-05-22 14:41,Ainhoa Peña Ruiz,ainhoapen72@example.net,691 259 758,Estreno · sáb 23/05/2026 19:00,4,0,48,,Móvil,No
+PED-10197,2026-05-22 15:28,,,725065113,Estreno · sáb 23/05/2026 19:00,1,0,12,,Taquilla,No
+PED-10198,2026-05-22 15:40,Beatriz Martinez Ramos,beatriz.martinez@example.net,,Función 2 · dom 24/05/2026 12:00,1,0,12,,Móvil,Sí
+PED-10199,2026-05-22 16:26,Ángela Navarro Suárez,angela.navarro@example.com,799-693-365,Estreno · sáb 23/05/2026 19:00,3,2,52,,Web,Sí
+PED-10200,2026-05-22 17:20,Nerea Hidalgo Cabrera,nereahidalgo@example.net,624 172 643,Estreno · sáb 23/05/2026 19:00,1,2,28,,Web,No
+PED-10201,2026-05-22 18:16,MAR ORTIZ CORTÉS,mar_ortiz@example.net,,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,No
+PED-10202,2026-05-22 18:54,Mario García,mgarcia913@example.net,,Función 2 · dom 24/05/2026 12:00,2,0,24,REF-0039,Web,No
+PED-10203,2026-05-22 19:04,Elena Serrano Marin,eserrano213@example.org,,Estreno · sáb 23/05/2026 19:00,2,0,24,REF-0091,Web,Sí
+PED-10204,2026-05-22 19:14,ALBA SANZ SERRANO,asanz801@example.org,,Función 2 · dom 24/05/2026 12:00,0,2,16,,Web,Sí
+PED-10205,2026-05-22 19:50,Daniela Diez Fuentes,ddiez910@example.org,,Estreno · sáb 23/05/2026 19:00,0,2,16,,Web,Sí
+PED-10206,2026-05-22 20:32,Elena Muñoz Rubio,elena_munoz@example.org ,645572097,Función 2 · dom 24/05/2026 12:00,2,2,40,REF-0181,Web,No
+PED-10207,2026-05-22 20:51,Candela Muñoz Hernández,Candelamun16@example.com,,Estreno · sáb 23/05/2026 19:00,2,2,40,,Web,No
+PED-10208,2026-05-22 22:34,LARA ORTEGA GARCÍA,laraortega@example.org,,Estreno · sáb 23/05/2026 19:00,1,0,12,,Móvil,Sí
+PED-10209,2026-05-23 08:15,Celia Duran Rodriguez,celiadur26@example.net,640-569-678,Estreno · sáb 23/05/2026 19:00,2,0,24,,Web,Sí
+PED-10210,2026-05-23 08:26,José Lorenzo Ramos,jose.lorenzo44@example.com,,Función 2 · dom 24/05/2026 12:00,2,0,24,,Web,No
+PED-10211,2026-05-23 08:38,MARÍA MARÍN MORENO,Mariamar33@example.net,,Función 2 · dom 24/05/2026 12:00,2,1,32,ref0026,Web,No
+PED-10212,2026-05-23 08:44,Pilar Rubio Rodríguez,pilar.rubio@example.org,,Estreno · sáb 23/05/2026 19:00,8,0,96,,Web,No
+PED-10213,2026-05-23 09:39,Hugo Serrano Gil,hugo.serrano79@example.net,,Estreno · sáb 23/05/2026 19:00,1,1,20,ref0181,Web,Sí
+PED-10214,2026-05-23 10:20,Miguel Serrano,miguelser65@example.com ,,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,No
+PED-10215,2026-05-23 12:55,Hugo Carrasco Molina,hugo_carrasco@example.org,,Estreno · sáb 23/05/2026 19:00,2,0,24,,Web,Sí
+PED-10216,2026-05-23 13:07,SOFÍA AGUILAR FUENTES,sofiaagu37@example.net,,Estreno · sáb 23/05/2026 19:00,6,0,72,REF-0140,Web,No
+PED-10217,2026-05-23 13:33,Daniela Álvarez,daniela_alvarez@example.org,,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,No
+PED-10218,2026-05-23 13:58,Claudia Aguilar Calvo,claudia.aguilar8@example.net,634016405,Estreno · sáb 23/05/2026 19:00,8,0,96,,Móvil,No
+PED-10219,2026-05-23 14:49,IRENE GARRIDO IGLESIAS,irene_garrido@example.net,,Función 2 · dom 24/05/2026 12:00,1,0,12,REF-0143,Web,No
+PED-10220,2026-05-23 15:20,Beatriz Martínez Ruiz,beatrizmar51@example.org,611404236,Estreno · sáb 23/05/2026 19:00,4,0,48,,Web,Sí
+PED-10221,2026-05-23 15:32,Victor Dominguez Sanchez,victordominguez@example.net ,,Estreno · sáb 23/05/2026 19:00,6,2,88,REF-0016,Móvil,No
+PED-10222,2026-05-23 15:54,IKER SANTANA SANTANA,iker_santana@example.net,772 995 847,Función 2 · dom 24/05/2026 12:00,3,0,36,REF-0012,Web,No
+PED-10223,2026-05-23 15:55,Teresa Herrera Martínez,TERESA.HERRERA7@EXAMPLE.COM,753 51 90 47,Función 3 · sáb 30/05/2026 19:00,2,0,24,,Web,Sí
+PED-10224,2026-05-23 16:26,,,789 56 59 22,Estreno · sáb 23/05/2026 19:00,3,0,36,,Taquilla,No
+PED-10225,2026-05-23 17:34,Samuel Castillo,samuel.castillo@example.org,,Función 3 · sáb 30/05/2026 19:00,1,1,20,,Web,Sí
+PED-10226,2026-05-23 17:59,Beatriz Álvarez,beatriz.alvarez@example.com,639 73 31 21,Función 2 · dom 24/05/2026 12:00,1,1,20,,Web,Sí
+PED-10227,2026-05-23 19:05,Fernando Guerrero Hernández,fernandoguerrero@example.com ,670 10 79 81,Estreno · sáb 23/05/2026 19:00,1,0,12,,Web,No
+PED-10228,2026-05-23 19:10,VALERIA CORTÉS PASCUAL,valeriacor64@example.net,710856299,Función 2 · dom 24/05/2026 12:00,4,0,48,,Web,Sí
+PED-10229,2026-05-23 19:36,Adriana Vega Navarro,adrianaveg88@example.org,662740738,Estreno · sáb 23/05/2026 19:00,2,0,24,,Móvil,No
+PED-10230,2026-05-23 19:50,LUCAS RUIZ FUENTES,Lruiz99@example.net,631-572-552,Función 3 · sáb 30/05/2026 19:00,1,1,20,,Web,No
+PED-10231,2026-05-23 21:53,Adrián Vázquez,adrian_vazquez@example.com ,,Función 2 · dom 24/05/2026 12:00,1,1,20,,Web,No
+PED-10232,2026-05-23 23:40,Samuel Lorenzo,samuellor46@example.net,631197424,Función 2 · dom 24/05/2026 12:00,2,0,24,REF-0174,Móvil,No
+PED-10233,2026-05-24 08:30,MARÍA SANTOS ORTIZ,msantos817@example.com,+34 758 461 957,Función 2 · dom 24/05/2026 12:00,1,1,20,ref0027,Web,Sí
+PED-10234,2026-05-24 09:59,Carla Reyes,Carla.reyes@example.com,,Función 2 · dom 24/05/2026 12:00,1,0,12,,Web,No
+PED-10235,2026-05-24 10:46,ANDRÉS VIDAL PÉREZ,ANDRES.VIDAL@EXAMPLE.ORG,,Función 2 · dom 24/05/2026 12:00,0,2,16,,Web,No
+PED-10236,2026-05-24 12:16,Antonio Medina Moreno,antonio.medina71@example.net,633 156 040,Función 2 · dom 24/05/2026 12:00,1,0,12,,Web,Sí
+PED-10237,2026-05-24 12:29,TOMÁS IBÁÑEZ FUENTES,tomasiba95@example.net,,Función 2 · dom 24/05/2026 12:00,4,1,56,,Web,No
+PED-10238,2026-05-24 18:30,Angela Ortega Lorenzo,angelaort21@example.com,,Función 2 · dom 24/05/2026 12:00,4,0,48,,Móvil,No
+PED-10239,2026-05-24 19:08,Iker Gutiérrez,ikergutierrez@example.org,,Función 2 · dom 24/05/2026 12:00,1,0,12,,Web,No
+PED-10240,2026-05-24 19:16,Noa Santos Cano,noasan90@example.net,,Función 3 · sáb 30/05/2026 19:00,2,0,24,REF-0140,Móvil,No
+PED-10241,2026-05-24 21:40,Víctor Díaz López,victor.diaz@example.com,,Función 2 · dom 24/05/2026 12:00,8,0,96,,Web,Sí
+PED-10242,2026-05-24 22:29,Carla Rodriguez Fernandez,,,Función 2 · dom 24/05/2026 12:00,1,0,12,,Taquilla,No
+PED-10243,2026-05-24 22:37,Beatriz Prieto,Beatrizprieto@example.org,,Función 2 · dom 24/05/2026 12:00,0,2,16,,Móvil,Sí
+PED-10244,2026-05-24 22:41,Lucía Delgado Márquez,LDELGADO808@EXAMPLE.NET,,Función 2 · dom 24/05/2026 12:00,5,0,60,REF-0027,Web,Sí
+PED-10245,2026-05-24 23:10,Gonzalo Fernández Guerrero,Gonzalo.fernandez@example.net,604204687,Función 2 · dom 24/05/2026 12:00,1,1,20,,Móvil,Sí
+PED-10246,2026-05-26 13:34,Rocío Castro Pascual,rocio_castro@example.com ,+34 620 843 852,Función 3 · sáb 30/05/2026 19:00,2,0,24,REF-0206,Web,Sí
+PED-10247,2026-05-26 15:01,Alejandro Munoz Ortiz,amunoz753@example.org,,Función 3 · sáb 30/05/2026 19:00,1,0,12,,Móvil,No
+PED-10248,2026-05-26 16:32,ELENA CAMPOS SÁNCHEZ,Elena_campos@example.org,,Función 3 · sáb 30/05/2026 19:00,2,0,24,REF-0140,Web,No
+PED-10249,2026-05-27 08:43,Andres Herrero Cruz,andresherrero@example.net ,+34 791 279 611,Función 3 · sáb 30/05/2026 19:00,1,1,20,REF-0026,Web,No
+PED-10250,2026-05-27 09:29,María Fuentes Rubio,mariafue11@example.com,,Función 3 · sáb 30/05/2026 19:00,2,0,24,,Web,Sí
+PED-10251,2026-05-27 09:39,Pablo Pascual Molina,pablo.pascual@example.com,723873355,Función 3 · sáb 30/05/2026 19:00,2,0,24,,Web,Sí
+PED-10252,2026-05-27 13:43,Valeria Santos Marquez,valeriasan25@example.net,787 012 502,Función 3 · sáb 30/05/2026 19:00,1,0,12,REF-0065,Web,No
+PED-10253,2026-05-27 15:13,Noa Rodríguez Cortés,noarodriguez@example.com,,Función 3 · sáb 30/05/2026 19:00,0,2,16,ref0007,Web,Sí
+PED-10254,2026-05-27 18:41,Rocío Díaz Rodríguez,rocio_diaz@examlpe.com,,Función 3 · sáb 30/05/2026 19:00,2,0,24,REF-0074,Web,Sí
+PED-10255,2026-05-27 20:42,ADRIÁN CORTÉS CANO,adrian.cortes@example.org,,Función 3 · sáb 30/05/2026 19:00,4,0,48,,Web,No
+PED-10256,2026-05-27 23:08,Noa Fernández,noa_fernandez@example.org,633 231 967,Función 3 · sáb 30/05/2026 19:00,3,1,44,REF-0194,Web,No
+PED-10257,2026-05-28 10:02,Inés Ruiz,ines_ruiz@example.com,,Función 3 · sáb 30/05/2026 19:00,3,0,36,,Web,Sí
+PED-10258,2026-05-28 12:20,Diego Molina Fernández,dmolina847@example.org,,Función 3 · sáb 30/05/2026 19:00,2,0,24,,Web,Sí
+PED-10259,2026-05-28 12:41,Izan Morales Torres,izan.morales@example.org,731-211-119,Función 3 · sáb 30/05/2026 19:00,2,0,24,,Web,Sí
+PED-10260,2026-05-28 13:52,Bruno Ortiz Medina,bruno.ortiz@example.org,,Función 3 · sáb 30/05/2026 19:00,2,0,24,,Web,No
+PED-10261,2026-05-28 16:18,Pablo Díaz,pablo_diaz@example.org,678 66 38 51,Función 3 · sáb 30/05/2026 19:00,1,0,12,,Móvil,No
+PED-10262,2026-05-28 20:31,PILAR ÁLVAREZ ORTIZ,Pilaralv38@example.net,724 98 67 64,Función 3 · sáb 30/05/2026 19:00,1,0,12,,Web,Sí
+PED-10263,2026-05-29 10:34,Jorge Vidal Muñoz,valeria.vidal50@example.net,,Función 3 · sáb 30/05/2026 19:00,4,0,48,,Web,No
+PED-10264,2026-05-29 12:04,Rubén Muñoz Núñez,ruben_munoz@example.org,712-329-653,Función 3 · sáb 30/05/2026 19:00,1,2,28,,Móvil,No
+PED-10265,2026-05-29 20:11,IKER MARÍN CORTÉS,Iker_marin@example.net,786152418,Función 3 · sáb 30/05/2026 19:00,6,0,72,REF-0108,Móvil,No
+PED-10266,2026-05-29 20:24,Hector Ferrer Jimenez,HFERRER983@EXAMPLE.NET,,Función 3 · sáb 30/05/2026 19:00,5,1,68,,Web,No
+PED-10267,2026-05-29 23:39,Beatriz Morales Lopez,beatriz_morales@example.org ,,Función 3 · sáb 30/05/2026 19:00,1,2,28,REF-0012,Web,No
+PED-10268,2026-05-30 10:19,Izan Giménez Serrano,izan.gimenez48@example.net,0034628326697,Función 3 · sáb 30/05/2026 19:00,4,1,56,REF-0032,Web,No
+PED-10269,2026-05-30 11:49,Adriana Rubio Castillo,adriana_rubio@example.com ,,Función 3 · sáb 30/05/2026 19:00,2,0,24,REF-0126,Móvil,Sí
+PED-10270,2026-05-30 12:41,Antonio Guerrero,antoniogue19@example.org,,Función 3 · sáb 30/05/2026 19:00,1,2,28,,Móvil,Sí
+PED-10271,2026-05-30 13:42,Sofía Jiménez Alonso,SOFIAJIMENEZ@EXAMPLE.COM,753 08 28 08,Función 3 · sáb 30/05/2026 19:00,2,0,24,,Web,No
+PED-10272,2026-05-30 15:35,Raquel Giménez,Raquelgim57@example.net,,Función 3 · sáb 30/05/2026 19:00,2,0,24,ref0061,Web,Sí
+PED-10273,2026-05-30 18:11,Carla Pascual Vega,carlapas30@example.net ,,Función 3 · sáb 30/05/2026 19:00,4,0,48,,Móvil,Sí
+PED-10274,2026-05-30 23:21,Rocío Martínez,Rociomar42@example.net,,Función 3 · sáb 30/05/2026 19:00,5,0,60,,Web,No
+PED-10275,2026-05-30 23:25,María Campos Ortiz,maria.campos@example.net,,Función 3 · sáb 30/05/2026 19:00,1,0,12,,Web,No
