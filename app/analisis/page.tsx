@@ -174,7 +174,9 @@ export default async function Analisis() {
             </tbody>
           </table>
         </div>
-        {mejorCanal && <Idea>El canal que trae a más gente no es el que mejor convierte: <strong>{mejorCanal.canal}</strong> tiene la mayor tasa de selección ({p1(mejorCanal.pct_seleccion)}).</Idea>}
+        {mejorCanal && canal[0] && (mejorCanal.canal === canal[0].canal
+          ? <Idea><strong>{mejorCanal.canal}</strong> trae a más candidatos y además tiene la mayor tasa de selección ({p1(mejorCanal.pct_seleccion)}): es donde conviene poner el esfuerzo de la próxima convocatoria.</Idea>
+          : <Idea>El canal que trae a más gente ({canal[0].canal}) no es el que mejor convierte: <strong>{mejorCanal.canal}</strong> tiene la mayor tasa de selección ({p1(mejorCanal.pct_seleccion)}).</Idea>)}
 
         <h3 className="pt-2 font-medium">Demanda por área frente a plazas</h3>
         <div className="space-y-1">
