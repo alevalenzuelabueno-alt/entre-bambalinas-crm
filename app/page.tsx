@@ -21,16 +21,18 @@ export default async function Inicio() {
     contar("persona", (q) => q.is("merged_into", null).eq("consent_comunicaciones", true)),
     contar("persona", (q) => q.not("merged_into", "is", null)),
   ]);
-  const { data: compras } = await supabase.from("interaccion").select("importe_eur, num_entradas").eq("tipo", "compra_entradas");
-  const entradas = (compras ?? []).reduce((s, c) => s + (c.num_entradas ?? 0), 0);
-  const recaudacion = (compras ?? []).reduce((s, c) => s + Number(c.importe_eur ?? 0), 0);
+  // entradas desde la fuente original (incluye taquilla sin datos), contando cada pedido una sola vez
+  const { data: filasEntradas } = await supabase.from("src_entradas").select("pedido_id, entradas_general, entradas_reducida, importe_total_eur");
+  const pedidos = new Map((filasEntradas ?? []).map((e) => [e.pedido_id, e]));
+  const entradas = [...pedidos.values()].reduce((s, e) => s + (e.entradas_general ?? 0) + (e.entradas_reducida ?? 0), 0);
+  const recaudacion = [...pedidos.values()].reduce((s, e) => s + Number(e.importe_total_eur ?? 0), 0);
 
   const kpis = [
     { label: "Personas únicas", value: personas.toLocaleString("es-ES"), sub: `${fusionadas} fichas fusionadas` },
     { label: "Participantes", value: participantes, sub: "en Mamma Mia 2025-26" },
     { label: "Público", value: publico, sub: "compradores sin otro rol" },
     { label: "Aceptan comunicaciones", value: conConsent, sub: `de ${personas}` },
-    { label: "Entradas vendidas", value: entradas, sub: "3 funciones" },
+    { label: "Entradas vendidas", value: entradas, sub: `${pedidos.size} pedidos · 3 funciones` },
     { label: "Recaudación", value: eur(recaudacion), sub: "taquilla + web" },
   ];
 

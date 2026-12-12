@@ -27,8 +27,8 @@ export default async function Calidad() {
       </div>
 
       <section className="space-y-2">
-        <h2 className="font-medium">Cola de revisión ({(rev ?? []).length})</h2>
-        <p className="text-sm text-zinc-600">Casos que el CRM no se atreve a decidir solo. Alguien del equipo tiene que mirarlos.</p>
+        <h2 className="font-medium">Cola de revisión ({(rev ?? []).filter((r) => r.estado === "pendiente").length} pendientes · {(rev ?? []).filter((r) => r.estado === "fusionado").length} fusionadas automáticamente, para comprobar)</h2>
+        <p className="text-sm text-zinc-600">Los «pendientes» son casos que el CRM no se atreve a decidir solo. Las «fusionadas» las unió por móvil y conviene echarles un vistazo.</p>
         <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white">
           <table className="w-full text-sm">
             <thead className="bg-zinc-100 text-left text-zinc-600"><tr><th className="px-3 py-2">Fila</th><th className="px-3 py-2">Posible persona</th><th className="px-3 py-2">Motivo</th><th className="px-3 py-2">Estado</th></tr></thead>
