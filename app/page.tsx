@@ -1,65 +1,78 @@
-import Image from "next/image";
+import Link from "next/link";
+import { supabase } from "@/lib/supabase";
+import { eur } from "@/lib/format";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+type Filtro = (q: ReturnType<ReturnType<typeof supabase.from>["select"]>) => ReturnType<ReturnType<typeof supabase.from>["select"]>;
+
+async function contar(tabla: string, filtro?: Filtro) {
+  let q = supabase.from(tabla).select("*", { count: "exact", head: true });
+  if (filtro) q = filtro(q);
+  const { count } = await q;
+  return count ?? 0;
+}
+
+export default async function Inicio() {
+  const [personas, participantes, publico, conConsent, fusionadas] = await Promise.all([
+    contar("persona", (q) => q.is("merged_into", null)),
+    contar("persona", (q) => q.is("merged_into", null).eq("rol_principal", "participante")),
+    contar("persona", (q) => q.is("merged_into", null).eq("rol_principal", "publico")),
+    contar("persona", (q) => q.is("merged_into", null).eq("consent_comunicaciones", true)),
+    contar("persona", (q) => q.not("merged_into", "is", null)),
+  ]);
+  const { data: compras } = await supabase.from("interaccion").select("importe_eur, num_entradas").eq("tipo", "compra_entradas");
+  const entradas = (compras ?? []).reduce((s, c) => s + (c.num_entradas ?? 0), 0);
+  const recaudacion = (compras ?? []).reduce((s, c) => s + Number(c.importe_eur ?? 0), 0);
+
+  const kpis = [
+    { label: "Personas únicas", value: personas.toLocaleString("es-ES"), sub: `${fusionadas} fichas fusionadas` },
+    { label: "Participantes", value: participantes, sub: "en Mamma Mia 2025-26" },
+    { label: "Público", value: publico, sub: "compradores sin otro rol" },
+    { label: "Aceptan comunicaciones", value: conConsent, sub: `de ${personas}` },
+    { label: "Entradas vendidas", value: entradas, sub: "3 funciones" },
+    { label: "Recaudación", value: eur(recaudacion), sub: "taquilla + web" },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="space-y-8">
+      <section className="space-y-3">
+        <h1 className="text-2xl font-semibold">Una sola ficha por persona</h1>
+        <p className="max-w-3xl text-zinc-700">
+          Entre Bambalinas es una compañía de teatro musical donde jóvenes con y sin discapacidad intelectual
+          montan juntos un musical completo (este curso, <em>Mamma Mia</em>). La misma gente vuelve una y otra
+          vez: se apunta al casting, ensaya, viene a los ensayos abiertos, compra entradas para su familia... pero
+          cada cosa se apunta en un sitio distinto (el formulario del casting, las hojas de firmas en papel y la
+          plataforma de entradas). Sin un CRM, la compañía no sabe que la madre que compró seis entradas es la
+          misma que firmó en el ensayo abierto, no puede ver quién está dejando de venir a los ensayos ni a
+          quién puede escribir legalmente. Este CRM une esas fuentes en una sola ficha por persona, con un
+          identificador propio, sus permisos y todo lo que ha hecho.
+        </p>
+      </section>
+
+      <section className="grid grid-cols-2 gap-3 md:grid-cols-3">
+        {kpis.map((k) => (
+          <div key={k.label} className="rounded-lg border border-zinc-200 bg-white p-4">
+            <div className="text-sm text-zinc-500">{k.label}</div>
+            <div className="mt-1 text-2xl font-semibold">{k.value}</div>
+            <div className="text-xs text-zinc-500">{k.sub}</div>
+          </div>
+        ))}
+      </section>
+
+      <section className="grid gap-3 md:grid-cols-2">
+        {[
+          { href: "/personas", t: "Personas", d: "Busca a cualquiera y mira su ficha con todo lo que ha hecho." },
+          { href: "/segmentos", t: "Segmentos", d: "Crea audiencias con reglas y mira cuánta gente entra al momento." },
+          { href: "/calidad", t: "Calidad de datos", d: "Los 6 números que dicen cómo de sana está la base." },
+          { href: "/regla", t: "Regla de identidad", d: "Cómo decide el CRM que dos filas son la misma persona." },
+        ].map((c) => (
+          <Link key={c.href} href={c.href} className="rounded-lg border border-zinc-200 bg-white p-4 hover:border-zinc-400">
+            <div className="font-medium">{c.t} →</div>
+            <div className="text-sm text-zinc-600">{c.d}</div>
+          </Link>
+        ))}
+      </section>
     </div>
   );
 }
