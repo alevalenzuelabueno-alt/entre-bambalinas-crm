@@ -33,7 +33,7 @@ Cuando tu CRM junte filas, compáralo con esto. Si tu regla junta dos filas que 
 - 4 participantes se dieron de baja (1 en enero y 3 en marzo). Otros 3 empiezan a faltar mucho en abril
 - 275 pedidos reales, 764 entradas y 8.632 € recaudados (sin contar duplicados)
   - Estreno: 335 entradas · Función 2: 268 · Función 3: 161
-- Coste total de espacios: 7.524 €
+- Coste total de espacios: 7.540 €
 
 ## Defectos metidos a propósito
 
