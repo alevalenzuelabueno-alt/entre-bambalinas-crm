@@ -26,6 +26,9 @@ export default async function Personas({
     query = query.or(`nombre_norm.ilike.*${t.toLowerCase()}*,email_norm.ilike.*${t.toLowerCase()}*,telefono_norm.ilike.*${t.replace(/\D/g, "") || t}*`);
   }
   const { data, count, error } = await query;
+  const ids = (data ?? []).map((p) => p.persona_id);
+  const { data: acciones } = ids.length ? await supabase.from("persona_accion").select("persona_id, accion").in("persona_id", ids) : { data: [] };
+  const accionDe = new Map((acciones ?? []).map((a) => [a.persona_id, a.accion]));
   const total = count ?? 0;
   const paginas = Math.max(1, Math.ceil(total / POR_PAGINA));
   const link = (np: number) => `/personas?${new URLSearchParams({ q, rol, p: String(np) })}`;
@@ -50,7 +53,7 @@ export default async function Personas({
             <tr>
               <th className="px-3 py-2">ID</th><th className="px-3 py-2">Nombre</th><th className="px-3 py-2">Email</th>
               <th className="px-3 py-2">Móvil</th><th className="px-3 py-2">Rol</th><th className="px-3 py-2">Etapa</th>
-              <th className="px-3 py-2">Consentimiento</th>
+              <th className="px-3 py-2">Consentimiento</th><th className="px-3 py-2">Próxima acción</th>
             </tr>
           </thead>
           <tbody>
@@ -63,6 +66,7 @@ export default async function Personas({
                 <td className="px-3 py-2">{ROL_LABEL[p.rol_principal] ?? p.rol_principal}</td>
                 <td className="px-3 py-2">{p.etapa}</td>
                 <td className="px-3 py-2"><ConsentBadge ok={p.consent_comunicaciones} menor={p.es_menor} /></td>
+                <td className="px-3 py-2 text-xs text-zinc-600">{accionDe.get(p.persona_id) ?? ""}</td>
               </tr>
             ))}
           </tbody>

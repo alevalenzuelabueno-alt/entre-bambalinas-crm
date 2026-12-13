@@ -23,10 +23,11 @@ function Idea({ children }: { children: ReactNode }) {
 
 export default async function Analisis() {
   const q = (v: string, o?: string) => (o ? supabase.from(v).select("*").order(o) : supabase.from(v).select("*"));
-  const [area, ses, seg, emb, fun, ant, rol, conv, canal, carea] = (await Promise.all([
+  const [area, ses, seg, emb, fun, ant, rol, conv, canal, carea, eco, fb, esp, mes, sinpub, ciud, acc] = (await Promise.all([
     q("an_participantes_area"), q("an_asistencia_sesion", "fecha"), q("an_seguimiento_participantes"), q("an_embajadores"),
     q("an_funciones", "funcion"), q("an_antelacion", "tramo"), q("an_compradores_rol"), q("an_conversion_eventos"),
-    q("an_casting_canal"), q("an_casting_area"),
+    q("an_casting_canal"), q("an_casting_area"), q("an_economia"), q("an_funcion_balance", "funcion"), q("an_espacios"),
+    q("an_coste_mes", "mes"), q("an_participantes_sin_publico"), q("an_ciudades"), q("an_acciones"),
   ])).map((r) => (r.data ?? []) as Record<string, any>[]); // eslint-disable-line @typescript-eslint/no-explicit-any
 
   const alerta = seg.filter((s) => s.fecha_baja || s.en_riesgo);
@@ -39,6 +40,11 @@ export default async function Analisis() {
   const ultimaHora = ant.find((a) => String(a.tramo).startsWith("1."));
   const totPedidos = ant.reduce((s, a) => s + n(a.pedidos), 0);
   const mejorCanal = [...canal].sort((a, b) => n(b.pct_seleccion) - n(a.pct_seleccion))[0];
+  const e = eco[0] ?? {};
+  const maxMes = Math.max(...mes.map((m) => n(m.total)));
+  const ciudadTop = ciud[0];
+  const fueraMadrid = ciud.filter((x) => x.ciudad !== "Madrid").reduce((s2, x) => s2 + n(x.candidatos), 0);
+  const peorPresentacion = [...ciud].filter((x) => n(x.candidatos) >= 8).sort((a, b) => n(b.pct_no_presentados) - n(a.pct_no_presentados))[0];
   const masDemanda = [...carea].filter((a) => n(a.plazas) > 0).sort((a, b) => n(b.candidatos_por_plaza) - n(a.candidatos_por_plaza))[0];
 
   return (
@@ -189,6 +195,82 @@ export default async function Analisis() {
           ))}
         </div>
         {masDemanda && <Idea>La plaza más disputada es <strong>{masDemanda.area}</strong> ({String(masDemanda.candidatos_por_plaza).replace(".", ",")} candidatos por plaza). Las áreas técnicas con pocas solicitudes son las que hay que promocionar entre los candidatos no seleccionados.</Idea>}
+      </Seccion>
+      {/* ---------------- DINERO ---------------- */}
+      <Seccion titulo="4. Dinero: lo que cuestan las salas frente a lo que entra por taquilla" sub="Solo espacios y entradas (no incluye vestuario, subvenciones ni otros gastos).">
+        <div className="grid gap-3 md:grid-cols-4">
+          {[
+            { t: "Recaudación", v: eur(n(e.recaudacion)) },
+            { t: "Coste de espacios", v: eur(n(e.coste_total)) },
+            { t: "Balance", v: eur(n(e.balance)) },
+            { t: "Coste por asistencia a ensayo", v: eur(n(e.coste_ensayos) / (n(e.asistencias_participantes) || 1)) },
+          ].map((k) => (
+            <div key={k.t} className="rounded border border-zinc-200 p-3"><div className="text-xs text-zinc-500">{k.t}</div><div className="text-xl font-semibold">{k.v}</div></div>
+          ))}
+        </div>
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="space-y-1">
+            <h3 className="font-medium">Coste de espacios por mes</h3>
+            {mes.map((m) => (
+              <div key={m.mes} className="grid grid-cols-[5rem_1fr] items-center gap-2 text-sm">
+                <span>{m.mes}</span><Barra valor={n(m.total)} max={maxMes} texto={eur(n(m.total))} color="bg-rose-400" />
+              </div>
+            ))}
+          </div>
+          <div className="space-y-1">
+            <h3 className="font-medium">¿Cubre cada función el auditorio?</h3>
+            <table className="w-full text-sm">
+              <thead className="text-left text-zinc-500"><tr><th>Función</th><th>Recaudación</th><th>Auditorio</th><th>Margen</th></tr></thead>
+              <tbody>{fb.map((f) => (
+                <tr key={f.funcion} className="border-t border-zinc-100"><td className="py-1">{String(f.funcion).split(" · ")[0]}</td><td>{eur(n(f.recaudacion))}</td><td>{eur(n(f.coste_auditorio))}</td>
+                  <td className={n(f.margen) < 0 ? "text-red-700" : "text-emerald-700"}>{eur(n(f.margen))}</td></tr>))}
+              </tbody>
+            </table>
+            <h3 className="pt-2 font-medium">Por espacio</h3>
+            <table className="w-full text-sm">
+              <tbody>{esp.map((x) => (
+                <tr key={x.espacio_id} className="border-t border-zinc-100"><td className="py-1">{x.empresa}</td><td className="text-zinc-500">{x.usos} usos</td><td>{eur(n(x.coste))}</td></tr>))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <Idea>La taquilla ({eur(n(e.recaudacion))}) cubre los espacios ({eur(n(e.coste_total))}) con {eur(n(e.balance))} de margen, pero casi todo el gasto se concentra en abril y mayo, cuando los ensayos técnicos se hacen en el auditorio ({eur(n(e.coste_ensayos))} en ensayos en total). Pedir la cesión de una sala municipal para los ensayos técnicos es el mayor ahorro posible. La tercera función es la que menos margen deja ({eur(n(fb[2]?.margen))}).</Idea>
+      </Seccion>
+
+      {/* ---------------- FAMILIAS Y ALCANCE ---------------- */}
+      <Seccion titulo="5. Familias y alcance" sub="Quién no está moviendo público y de dónde viene la gente.">
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="space-y-1">
+            <h3 className="font-medium">Participantes que no han movido ninguna entrada ({sinpub.length})</h3>
+            <p className="text-xs text-zinc-500">Ni compraron ellos ni nadie usó su código.</p>
+            <ul className="text-sm">
+              {sinpub.map((x) => (<li key={x.persona_id}><Link className="underline" href={`/personas/${x.persona_id}`}>{x.nombre_mostrar}</Link> · {x.area} · {x.rol}{x.es_menor ? " · menor" : ""}</li>))}
+            </ul>
+            <Idea>Puede que su familia comprara sin poner el código, o que no se enteraran. Un mensaje recordando el código antes de la próxima función lo aclara (segmento «Participantes sin público»).</Idea>
+          </div>
+          <div className="space-y-1">
+            <h3 className="font-medium">¿De dónde vienen los candidatos?</h3>
+            <table className="w-full text-sm">
+              <thead className="text-left text-zinc-500"><tr><th>Ciudad</th><th>Candidatos</th><th>Participantes</th><th>No se presentaron</th></tr></thead>
+              <tbody>{ciud.slice(0, 10).map((x) => (
+                <tr key={x.ciudad} className="border-t border-zinc-100"><td className="py-1">{x.ciudad}</td><td>{x.candidatos}</td><td>{x.participantes}</td><td>{p1(x.pct_no_presentados)}</td></tr>))}
+              </tbody>
+            </table>
+            {ciudadTop && <Idea>{ciudadTop.ciudad} aporta {ciudadTop.candidatos} candidatos, pero {fueraMadrid} vienen de otros municipios.{peorPresentacion ? ` En ${peorPresentacion.ciudad} no se presentó el ${p1(peorPresentacion.pct_no_presentados)}: la distancia pesa. Un casting itinerante en la zona sur/norte podría captar más.` : ""}</Idea>}
+          </div>
+        </div>
+      </Seccion>
+
+      {/* ---------------- TAREAS ---------------- */}
+      <Seccion titulo="6. Qué hacer con cada persona" sub="Cada ficha tiene una próxima acción automática. Así se reparten.">
+        <div className="space-y-1">
+          {acc.map((a) => (
+            <div key={a.accion} className="grid grid-cols-[22rem_1fr] items-center gap-2 text-sm">
+              <span>{a.accion}</span>
+              <Barra valor={n(a.personas)} max={Math.max(...acc.map((x) => n(x.personas)))} texto={`${a.personas} personas`} color="bg-teal-500" />
+            </div>
+          ))}
+        </div>
       </Seccion>
     </div>
   );

@@ -32,6 +32,7 @@ export default async function FichaPersona({ params }: { params: Promise<{ id: s
     supabase.from("persona").select("persona_id").eq("merged_into", pid),
     supabase.from("revision_pendiente").select("*").eq("persona_candidata_id", pid),
   ]);
+  const { data: accion } = await supabase.from("persona_accion").select("accion, motivo").eq("persona_id", pid).maybeSingle();
   const { data: perfil } = await supabase.from("persona_perfil").select("en_riesgo, ensayos_ultimas_8, num_funciones, vino_por_codigo, resultado_casting, como_nos_conociste").eq("persona_id", pid).maybeSingle();
 
   const campos: [string, ReactNode][] = [
@@ -71,6 +72,14 @@ export default async function FichaPersona({ params }: { params: Promise<{ id: s
         <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">{p.etapa}</span>
         <ConsentBadge ok={p.consent_comunicaciones} menor={p.es_menor} />
       </div>
+
+      {accion && (
+        <div className="rounded-lg border border-teal-200 bg-teal-50 p-4">
+          <div className="text-xs uppercase tracking-wide text-teal-700">Próxima acción</div>
+          <div className="text-lg font-medium text-teal-900">{accion.accion}</div>
+          {accion.motivo && <div className="text-sm text-teal-800">{accion.motivo}</div>}
+        </div>
+      )}
 
       <div className="grid gap-4 md:grid-cols-2">
         <section className="rounded-lg border border-zinc-200 bg-white p-4">

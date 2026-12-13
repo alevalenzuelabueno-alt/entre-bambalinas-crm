@@ -12,6 +12,7 @@ const links = [
   { href: "/personas", label: "Personas" },
   { href: "/analisis", label: "Análisis" },
   { href: "/segmentos", label: "Segmentos" },
+  { href: "/privacidad", label: "Privacidad" },
   { href: "/calidad", label: "Calidad de datos" },
   { href: "/regla", label: "Regla de identidad" },
 ];

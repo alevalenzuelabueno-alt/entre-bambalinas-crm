@@ -44,9 +44,18 @@ De **1.504 filas** de origen: 465 crearon persona, 72 se unieron por email, 918 
 
 Los números de la web se calculan en vivo; estos son los del día de la entrega.
 
+## Qué hay en la web
+
+- **Personas** y **ficha** de cada una, con su próxima acción recomendada (llamar, invitar, agradecer, pedir el email...).
+- **Análisis**: participantes (asistencia por área y por ensayo, riesgo, bajas, embajadores), público y entradas, casting, dinero (salas frente a taquilla), familias y alcance, y reparto de tareas.
+- **Segmentos**: primero eliges a quién hablas (participantes, público, candidatos) y salen solo los filtros que tienen sentido para ese grupo.
+- **Privacidad**: quién no puede salir en fotos, menores sin autorización y dónde dio permiso la gente.
+- **Calidad de datos**: los 6 números, qué fuente mete más errores y la cola de revisión con botones para fusionar o descartar.
+- **Regla de identidad**: los 5 pasos y cuántas filas resolvió cada uno.
+
 ## Qué construiría después
 
-- Pantalla para resolver la cola de revisión (fusionar / descartar con un clic).
+- Que la cola de revisión solo la pueda tocar el equipo (hoy es pública porque es una demo con datos inventados).
 - Ofrecer algo a cambio del email en las hojas de firmas (hoy 53 visitantes solo tienen móvil).
 - Segunda edición: comparar si los participantes y el público repiten.
 
