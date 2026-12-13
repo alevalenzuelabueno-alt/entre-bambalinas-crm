@@ -288,7 +288,7 @@ select r.revision_id, r.fuente, r.fila_id, r.motivo, r.estado, r.resuelto_at,
        r.persona_candidata_id, c.nombre_mostrar cand_nombre, c.email_norm cand_email, c.telefono_norm cand_movil, c.rol_principal cand_rol
 from revision_pendiente r
 left join filas f on f.fuente = r.fuente and f.fila_id = r.fila_id
-left join persona pm on r.fuente = 'persona' and pm.persona_id = r.fila_id::bigint
+left join persona pm on r.fuente = 'persona' and pm.persona_id::text = r.fila_id
 left join persona_fuente_link l on l.fuente = r.fuente and l.fila_id = r.fila_id
 left join persona c on c.persona_id = r.persona_candidata_id;
 grant select on revision_detalle to anon, authenticated;
