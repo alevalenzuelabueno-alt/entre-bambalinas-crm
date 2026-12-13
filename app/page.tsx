@@ -27,13 +27,14 @@ function Tarjeta({ t, v, sub, href }: { t: string; v: ReactNode; sub?: ReactNode
 }
 
 export default async function Inicio() {
-  const [{ data: perf }, { data: eco }, { data: area }, { count: pendientes }, { count: fusionadas }, { data: priv }] = await Promise.all([
+  const [{ data: perf }, { data: eco }, { data: area }, { count: pendientes }, { count: fusionadas }, { data: priv }, { data: ori }] = await Promise.all([
     supabase.from("persona_perfil").select("rol_principal, etapa, consent_comunicaciones, email_norm, es_menor, resultado_casting, fecha_baja, en_riesgo, pct_asistencia_ensayos, num_compras, num_eventos_abiertos"),
     supabase.from("an_economia").select("*").maybeSingle(),
     supabase.from("an_participantes_area").select("*"),
     supabase.from("revision_pendiente").select("*", { count: "exact", head: true }).eq("estado", "pendiente"),
     supabase.from("persona").select("*", { count: "exact", head: true }).not("merged_into", "is", null),
     supabase.from("an_privacidad_resumen").select("*").maybeSingle(),
+    supabase.from("an_origen").select("origen, personas, participantes, compradores"),
   ]);
   const ps = (perf ?? []) as P[];
   const total = ps.length;
@@ -112,6 +113,24 @@ export default async function Inicio() {
           ))}
           <p className="pt-1 text-xs text-zinc-500">Asistencia media a ensayos de los activos: {asistMedia.toFixed(0)} %</p>
         </div>
+      </section>
+
+      <section className="space-y-2 rounded-lg border border-zinc-200 bg-white p-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-medium">¿Cómo nos conocieron?</h2>
+          <Link href="/analisis" className="text-xs text-zinc-500 underline">ver análisis completo</Link>
+        </div>
+        <div className="grid gap-x-8 gap-y-1 md:grid-cols-2">
+          {(ori ?? []).map((o) => (
+            <div key={o.origen} className="grid grid-cols-[13rem_1fr] items-center gap-2 text-sm">
+              <span className="truncate">{o.origen}</span>
+              <Barra valor={n(o.personas)} max={Math.max(...(ori ?? []).map((x) => n(x.personas)))}
+                texto={`${o.personas}${n(o.participantes) ? ` · ${o.participantes} part.` : ""}`}
+                color={String(o.origen).startsWith("No lo sabemos") ? "bg-zinc-400" : "bg-violet-500"} />
+            </div>
+          ))}
+        </div>
+        <p className="text-xs text-zinc-500">Según el primer contacto de cada persona. «part.» = cuántos acabaron siendo participantes.</p>
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">

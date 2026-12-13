@@ -23,11 +23,11 @@ function Idea({ children }: { children: ReactNode }) {
 
 export default async function Analisis() {
   const q = (v: string, o?: string) => (o ? supabase.from(v).select("*").order(o) : supabase.from(v).select("*"));
-  const [area, ses, seg, emb, fun, ant, rol, conv, canal, carea, eco, fb, esp, mes, sinpub, ciud, acc] = (await Promise.all([
+  const [area, ses, seg, emb, fun, ant, rol, conv, canal, carea, eco, fb, esp, mes, sinpub, ciud, acc, ori] = (await Promise.all([
     q("an_participantes_area"), q("an_asistencia_sesion", "fecha"), q("an_seguimiento_participantes"), q("an_embajadores"),
     q("an_funciones", "funcion"), q("an_antelacion", "tramo"), q("an_compradores_rol"), q("an_conversion_eventos"),
     q("an_casting_canal"), q("an_casting_area"), q("an_economia"), q("an_funcion_balance", "funcion"), q("an_espacios"),
-    q("an_coste_mes", "mes"), q("an_participantes_sin_publico"), q("an_ciudades"), q("an_acciones"),
+    q("an_coste_mes", "mes"), q("an_participantes_sin_publico"), q("an_ciudades"), q("an_acciones"), q("an_origen"),
   ])).map((r) => (r.data ?? []) as Record<string, any>[]); // eslint-disable-line @typescript-eslint/no-explicit-any
 
   const alerta = seg.filter((s) => s.fecha_baja || s.en_riesgo);
@@ -54,8 +54,37 @@ export default async function Analisis() {
         <p className="text-sm text-zinc-600">Todo se calcula en vivo a partir de las fichas unificadas. Las 💡 son lecturas automáticas de los datos.</p>
       </div>
 
+      {/* ---------------- ORIGEN ---------------- */}
+      <Seccion titulo="1. ¿Cómo nos conoce la gente?" sub="Según el primer contacto de cada persona: lo que contestó en el casting, si compró con el código de un participante o si vino primero a un ensayo abierto.">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="text-left text-zinc-500"><tr><th className="py-1">Cómo nos conoció</th><th className="w-1/4">Personas</th><th>Participantes</th><th>Compraron</th><th>Entradas</th><th>Gasto</th><th>Con permiso</th></tr></thead>
+            <tbody>
+              {ori.map((o) => (
+                <tr key={o.origen} className="border-t border-zinc-100">
+                  <td className="py-1">{o.origen}</td>
+                  <td><Barra valor={n(o.personas)} max={Math.max(...ori.map((x) => n(x.personas)))} color={String(o.origen).startsWith("No lo sabemos") ? "bg-zinc-400" : "bg-violet-500"} /></td>
+                  <td>{o.participantes}</td><td>{p1(o.pct_compra)}</td><td>{o.entradas}</td><td>{eur(n(o.gasto))}</td><td>{o.con_permiso}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {(() => {
+          const sinDato = ori.filter((o) => String(o.origen).startsWith("No lo sabemos")).reduce((a, o) => a + n(o.personas), 0);
+          const totalO = ori.reduce((a, o) => a + n(o.personas), 0);
+          const inv = ori.find((o) => o.origen === "Invitación de un participante");
+          const redes = ori.filter((o) => ["Instagram", "TikTok"].includes(o.origen));
+          return (<>
+            <Idea>De <strong>{sinDato}</strong> personas ({p1((100 * sinDato) / (totalO || 1))}) no sabemos cómo nos conocieron: compraron entrada y la plataforma no lo pregunta. Añadir «¿cómo nos has conocido?» al comprar es el cambio más barato para medir de verdad la difusión.</Idea>
+            {inv && <Idea>El boca a boca de los participantes trajo a <strong>{inv.personas}</strong> personas nuevas y <strong>{inv.entradas}</strong> entradas ({eur(n(inv.gasto))}). Es el canal de público que mejor funciona y no cuesta nada.</Idea>}
+            {redes.length > 0 && <Idea>Instagram y TikTok traen a {redes.reduce((a, o) => a + n(o.personas), 0)} candidatos al casting, pero no convierten igual: {redes.map((o) => `${o.origen} → ${o.participantes} participantes de ${o.personas}`).join(" · ")}.</Idea>}
+          </>);
+        })()}
+      </Seccion>
+
       {/* ---------------- PARTICIPANTES ---------------- */}
-      <Seccion titulo="1. Participantes: quién viene, quién se está yendo" sub="Solo los 30 jóvenes del musical (el equipo de coordinación va aparte).">
+      <Seccion titulo="2. Participantes: quién viene, quién se está yendo" sub="Solo los 30 jóvenes del musical (el equipo de coordinación va aparte).">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-left text-zinc-500"><tr><th className="py-1">Área</th><th>Personas</th><th className="w-1/3">Asistencia media</th><th>Bajas</th><th>En riesgo</th><th>Menores</th><th>Entradas que traen</th></tr></thead>
@@ -114,7 +143,7 @@ export default async function Analisis() {
       </Seccion>
 
       {/* ---------------- PÚBLICO ---------------- */}
-      <Seccion titulo="2. Público y entradas" sub="Cada pedido cuenta una vez (también la taquilla sin datos).">
+      <Seccion titulo="3. Público y entradas" sub="Cada pedido cuenta una vez (también la taquilla sin datos).">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-left text-zinc-500"><tr><th className="py-1">Función</th><th className="w-1/3">Entradas</th><th>Pedidos</th><th>Entradas/pedido</th><th>Recaudación</th><th>Con código</th><th>Taquilla</th></tr></thead>
@@ -165,7 +194,7 @@ export default async function Analisis() {
       </Seccion>
 
       {/* ---------------- CASTING ---------------- */}
-      <Seccion titulo="3. Casting: de dónde viene el talento" sub="210 personas se apuntaron; 30 entraron.">
+      <Seccion titulo="4. Casting: de dónde viene el talento" sub="210 personas se apuntaron; 30 entraron.">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-left text-zinc-500"><tr><th className="py-1">Cómo nos conocieron</th><th className="w-1/3">Solicitudes</th><th>Se presentaron</th><th>Seleccionados</th><th>% selección</th><th>Acabaron comprando entrada</th></tr></thead>
@@ -197,7 +226,7 @@ export default async function Analisis() {
         {masDemanda && <Idea>La plaza más disputada es <strong>{masDemanda.area}</strong> ({String(masDemanda.candidatos_por_plaza).replace(".", ",")} candidatos por plaza). Las áreas técnicas con pocas solicitudes son las que hay que promocionar entre los candidatos no seleccionados.</Idea>}
       </Seccion>
       {/* ---------------- DINERO ---------------- */}
-      <Seccion titulo="4. Dinero: lo que cuestan las salas frente a lo que entra por taquilla" sub="Solo espacios y entradas (no incluye vestuario, subvenciones ni otros gastos).">
+      <Seccion titulo="5. Dinero: lo que cuestan las salas frente a lo que entra por taquilla" sub="Solo espacios y entradas (no incluye vestuario, subvenciones ni otros gastos).">
         <div className="grid gap-3 md:grid-cols-4">
           {[
             { t: "Recaudación", v: eur(n(e.recaudacion)) },
@@ -238,7 +267,7 @@ export default async function Analisis() {
       </Seccion>
 
       {/* ---------------- FAMILIAS Y ALCANCE ---------------- */}
-      <Seccion titulo="5. Familias y alcance" sub="Quién no está moviendo público y de dónde viene la gente.">
+      <Seccion titulo="6. Familias y alcance" sub="Quién no está moviendo público y de dónde viene la gente.">
         <div className="grid gap-6 md:grid-cols-2">
           <div className="space-y-1">
             <h3 className="font-medium">Participantes que no han movido ninguna entrada ({sinpub.length})</h3>
@@ -262,7 +291,7 @@ export default async function Analisis() {
       </Seccion>
 
       {/* ---------------- TAREAS ---------------- */}
-      <Seccion titulo="6. Qué hacer con cada persona" sub="Cada ficha tiene una próxima acción automática. Así se reparten.">
+      <Seccion titulo="7. Qué hacer con cada persona" sub="Cada ficha tiene una próxima acción automática. Así se reparten.">
         <div className="space-y-1">
           {acc.map((a) => (
             <div key={a.accion} className="grid grid-cols-[22rem_1fr] items-center gap-2 text-sm">

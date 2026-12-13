@@ -32,11 +32,13 @@ export default async function FichaPersona({ params }: { params: Promise<{ id: s
     supabase.from("persona").select("persona_id").eq("merged_into", pid),
     supabase.from("revision_pendiente").select("*").eq("persona_candidata_id", pid),
   ]);
+  const { data: origen } = await supabase.from("persona_origen").select("origen, primer_contacto, fecha_primer_contacto").eq("persona_id", pid).maybeSingle();
   const { data: accion } = await supabase.from("persona_accion").select("accion, motivo").eq("persona_id", pid).maybeSingle();
   const { data: perfil } = await supabase.from("persona_perfil").select("en_riesgo, ensayos_ultimas_8, num_funciones, vino_por_codigo, resultado_casting, como_nos_conociste").eq("persona_id", pid).maybeSingle();
 
   const campos: [string, ReactNode][] = [
     ["ID del CRM", `#${p.persona_id}`],
+    ["Cómo nos conoció", origen ? `${origen.origen} (${origen.primer_contacto ?? "—"}, ${fecha(origen.fecha_primer_contacto)})` : "—"],
     ["Email", p.email_norm ?? "—"],
     ["Móvil", p.telefono_norm ?? "—"],
     ["Ciudad", p.ciudad ?? "—"],

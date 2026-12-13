@@ -20,6 +20,8 @@ export const AREAS = ["Interpretación", "Canto", "Baile", "Dirección y ayudant
   "Escenografía", "Iluminación y sonido", "Comunicación", "Guion y adaptación", "Música (banda)"];
 const CANALES_CASTING = ["Instagram", "TikTok", "Universidad", "Amigo/a", "Fundación / asociación", "FP", "Evento o charla"];
 const CANALES_COMPRA = ["Web", "Móvil", "Taquilla"];
+const ORIGENES = ["Invitación de un participante", "Ensayo abierto o taller", "Instagram", "TikTok", "Universidad", "Amigo/a",
+  "Fundación / asociación", "FP", "Evento o charla", "No lo sabemos (compró entrada)"];
 const RESULTADOS = ["No seleccionado/a", "No se presentó"];
 
 type Fila = { persona_id: number; nombre: string; rol: string; gasto_eur: number };
@@ -136,6 +138,7 @@ export default function SegmentBuilder() {
           {num("top_gasto_pct", "Solo el top X % por gasto", 1, 100)}
           {tri("por_codigo", "Compró con el código de un participante")}
           {grupo("Dónde compra (vacío = da igual)", checks("canales_compra", CANALES_COMPRA, (x) => x))}
+          {grupo("Cómo nos conoció (vacío = da igual)", checks("origenes", ORIGENES, (x) => x))}
         </>)}
 
         {tipo === "candidatos" && (<>
@@ -149,6 +152,7 @@ export default function SegmentBuilder() {
         {tipo === "todos" && (<>
           {grupo("Rol (vacío = todos)", checks("roles", ROLES, (r) => ROL_LABEL[r]))}
           {grupo("Etapa (vacío = todas)", checks("etapas", ETAPAS, (e) => e))}
+          {grupo("Cómo nos conoció (vacío = da igual)", checks("origenes", ORIGENES, (x) => x))}
         </>)}
 
         <label className="text-sm">

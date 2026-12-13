@@ -14,7 +14,7 @@ function describir(c: Record<string, unknown>) {
   const tri = (k: string, si: string, no: string) => { if (c[k] !== undefined) p.push(c[k] ? si : no); };
   if (c.tipo) p.push(TIPO_LABEL[c.tipo as string] ?? String(c.tipo));
   lista("roles", "rol"); lista("etapas", "etapa"); lista("areas", "área"); lista("resultados", "resultado");
-  lista("areas_interes", "interés"); lista("canales_casting", "nos conoció por"); lista("canales_compra", "compra en");
+  lista("areas_interes", "interés"); lista("canales_casting", "nos conoció por"); lista("canales_compra", "compra en"); lista("origenes", "nos conoció por");
   if (c.asistencia_min !== undefined) p.push(`asistencia ≥ ${c.asistencia_min} %`);
   if (c.asistencia_max !== undefined) p.push(`asistencia ≤ ${c.asistencia_max} %`);
   tri("en_riesgo", "en riesgo", "no en riesgo"); tri("baja", "dados de baja", "activos");
