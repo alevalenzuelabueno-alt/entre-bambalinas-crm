@@ -52,7 +52,7 @@ export default async function Inicio() {
   const roles = ["participante", "equipo", "candidato", "publico", "visitante"].map((r) => ({ r, c: porRol(r).length }));
   const etapas = ["interesado", "asistente", "repetidor", "baja"].map((x) => ({ x, c: ps.filter((p) => p.etapa === x).length }));
   const embudo = [
-    { t: "Applied to the casting", v: solicitudes },
+    { t: "Applied for the casting", v: solicitudes },
     { t: "Showed up", v: presentados },
     { t: "Selected", v: part.length },
     { t: "Made it to opening night", v: activos.length },

@@ -4,7 +4,7 @@ export const eur = (n: number | null | undefined) =>
   n == null ? "—" : new Intl.NumberFormat(LOCALE, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
 
 export const fecha = (d: string | null | undefined) =>
-  d ? new Date(d).toLocaleDateString(LOCALE, { day: "2-digit", month: "short", year: "numeric" }) : "—";
+  d ? new Date(d).toLocaleDateString(LOCALE, { day: "2-digit", month: "short", year: "numeric" }).replace("Sept", "Sep") : "—";
 
 export const pct = (v: number, total: number) => (total ? `${((100 * v) / total).toFixed(1)}%` : "—");
 
@@ -37,7 +37,7 @@ export const METODO_LABEL: Record<string, string> = {
 };
 
 export const TIPO_LABEL: Record<string, string> = {
-  solicitud_casting: "Applied to the casting",
+  solicitud_casting: "Applied for the casting",
   alta_equipo: "Joined the team",
   compra_entradas: "Bought tickets",
   asistencia_ensayo: "Came to a rehearsal",
@@ -92,6 +92,16 @@ export const tr = (v: unknown): string => {
   if (v == null) return "";
   const s = String(v);
   if (VALORES[s]) return VALORES[s];
-  // show names: "Estreno · sáb 23/05/2026 19:00"
-  return s.replace(/^Estreno/, "Premiere").replace(/^Función (\d)/, "Show $1").replace("· sáb", "· Sat").replace("· dom", "· Sun");
+  // show names and session names inside longer texts: "Purchase … · Estreno · sáb 23/05/2026 19:00", "Ensayo abierto 2026-02-28"
+  let out = s.replace(/Estreno/g, "Premiere").replace(/Función (\d)/g, "Show $1").replace(/· sáb/g, "· Sat").replace(/· dom/g, "· Sun");
+  for (const k of Object.keys(VALORES).sort((a, b) => b.length - a.length)) {
+    if (k.includes(" ") && out.includes(k)) out = out.split(k).join(VALORES[k]);
+  }
+  return out;
 };
+
+// Town names: "Torrejón De Ardoz" -> "Torrejón de Ardoz"
+export const ciudad = (c: string | null | undefined) =>
+  c ? c.replace(/ (De|Del|La|Las|Los|El) /g, (m) => m.toLowerCase()) : "—";
+
+export const plural = (n: number | string, one: string, many: string) => `${n} ${Number(n) === 1 ? one : many}`;

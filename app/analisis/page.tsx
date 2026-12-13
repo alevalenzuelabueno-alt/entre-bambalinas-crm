@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { supabase } from "@/lib/supabase";
 import Barra from "@/components/Barra";
-import { eur, fecha, ROL_LABEL, tr } from "@/lib/format";
+import { eur, fecha, ROL_LABEL, tr, ciudad, plural } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -224,7 +224,7 @@ export default async function Analisis() {
             <div key={a.area} className="grid grid-cols-[13rem_1fr_8rem] items-center gap-2 text-sm">
               <span>{tr(a.area)}</span>
               <Barra valor={n(a.solicitudes)} max={Math.max(...carea.map((x) => n(x.solicitudes)))} texto={`${a.solicitudes} applications`} color="bg-fuchsia-400" />
-              <span className="text-xs text-zinc-600">{n(a.plazas) ? `${a.plazas} places · ${a.candidatos_por_plaza}/place` : "no places"}</span>
+              <span className="text-xs text-zinc-600">{n(a.plazas) ? `${plural(a.plazas, "place", "places")} · ${a.candidatos_por_plaza}/place` : "no places"}</span>
             </div>
           ))}
         </div>
@@ -288,10 +288,10 @@ export default async function Analisis() {
             <table className="w-full text-sm">
               <thead className="text-left text-zinc-500"><tr><th>Town</th><th>Candidates</th><th>Participants</th><th>No-shows</th></tr></thead>
               <tbody>{ciud.slice(0, 10).map((x) => (
-                <tr key={x.ciudad} className="border-t border-zinc-100"><td className="py-1">{x.ciudad}</td><td>{x.candidatos}</td><td>{x.participantes}</td><td>{p1(x.pct_no_presentados)}</td></tr>))}
+                <tr key={x.ciudad} className="border-t border-zinc-100"><td className="py-1">{ciudad(x.ciudad)}</td><td>{x.candidatos}</td><td>{x.participantes}</td><td>{p1(x.pct_no_presentados)}</td></tr>))}
               </tbody>
             </table>
-            {ciudadTop && <Idea>{ciudadTop.ciudad} brings {ciudadTop.candidatos} candidates, but {fueraMadrid} come from other towns.{peorPresentacion ? ` In ${peorPresentacion.ciudad}, ${p1(peorPresentacion.pct_no_presentados)} did not show up: distance matters. A travelling casting in the outer towns could reach more people.` : ""}</Idea>}
+            {ciudadTop && <Idea>{ciudad(ciudadTop.ciudad)} brings {ciudadTop.candidatos} candidates, but {fueraMadrid} come from other towns.{peorPresentacion ? ` In ${ciudad(peorPresentacion.ciudad)}, ${p1(peorPresentacion.pct_no_presentados)} did not show up: distance matters. A travelling casting in the outer towns could reach more people.` : ""}</Idea>}
           </div>
         </div>
       </Seccion>
@@ -302,7 +302,7 @@ export default async function Analisis() {
           {acc.map((a) => (
             <div key={a.accion} className="grid grid-cols-[22rem_1fr] items-center gap-2 text-sm">
               <span>{a.accion}</span>
-              <Barra valor={n(a.personas)} max={Math.max(...acc.map((x) => n(x.personas)))} texto={`${a.personas} people`} color="bg-teal-500" />
+              <Barra valor={n(a.personas)} max={Math.max(...acc.map((x) => n(x.personas)))} texto={plural(a.personas, "person", "people")} color="bg-teal-500" />
             </div>
           ))}
         </div>

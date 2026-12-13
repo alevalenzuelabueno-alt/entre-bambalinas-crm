@@ -1,5 +1,5 @@
 import { supabase } from "@/lib/supabase";
-import { pct } from "@/lib/format";
+import { pct, FUENTE_LABEL } from "@/lib/format";
 import RevisionCola, { type Rev } from "@/components/RevisionCola";
 
 export const dynamic = "force-dynamic";
@@ -80,7 +80,7 @@ export default async function Calidad() {
         <h2 className="text-lg font-medium">Unresolved rows ({(sinRes ?? []).length})</h2>
         <ul className="text-sm text-zinc-700">
           {(sinRes ?? []).map((f) => (
-            <li key={f.fuente + f.fila_id} className="font-mono text-xs">{f.fuente} · {f.fila_id} · {f.nombre ?? "(no name)"}</li>
+            <li key={f.fuente + f.fila_id} className="font-mono text-xs">{FUENTE_LABEL[f.fuente] ?? f.fuente} · {f.fila_id} · {f.nombre ?? "(no name)"}</li>
           ))}
         </ul>
       </section>

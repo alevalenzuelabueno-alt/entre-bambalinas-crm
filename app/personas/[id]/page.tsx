@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import ConsentBadge from "@/components/ConsentBadge";
-import { eur, fecha, FUENTE_LABEL, METODO_LABEL, ROL_LABEL, ETAPA_LABEL, TIPO_LABEL, tr } from "@/lib/format";
+import { eur, fecha, FUENTE_LABEL, METODO_LABEL, ROL_LABEL, ETAPA_LABEL, TIPO_LABEL, tr, ciudad } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -35,7 +35,7 @@ export default async function FichaPersona({ params }: { params: Promise<{ id: s
     ["How they found us", origen ? `${tr(origen.origen)} (${origen.primer_contacto ?? "—"}, ${fecha(origen.fecha_primer_contacto)})` : "—"],
     ["Email", p.email_norm ?? "—"],
     ["Mobile", p.telefono_norm ?? "—"],
-    ["Town", p.ciudad ?? "—"],
+    ["Town", ciudad(p.ciudad)],
     ["Date of birth", fecha(p.fecha_nacimiento)],
     ["Under 18", p.es_menor == null ? "—" : p.es_menor ? "Yes" : "No"],
     ["Guardian authorisation", p.autorizacion_tutor == null ? "—" : p.autorizacion_tutor ? "Yes" : "No"],

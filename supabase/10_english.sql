@@ -170,3 +170,10 @@ update segmento set nombre = 'Audience who came to more than one show',
 update segmento set nombre = 'Participants who brought no audience',
   descripcion = 'Did not buy and nobody used their code. Action: remind them of the code for family and friends.'
   where nombre = 'Participantes sin público';
+
+-- Clearer explanation of unresolved rows
+do $$ declare d text; begin
+select pg_get_viewdef('calidad_datos'::regclass) into d;
+d := replace(d, 'Rows that cannot be assigned safely: no data at all, or only the name matches (under review).', 'Rows that cannot be assigned safely: no usable name or mobile (e.g. the mobile was written in the name box), or only the name matches (under review).');
+execute 'create or replace view calidad_datos with (security_invoker=on) as ' || d;
+end $$;

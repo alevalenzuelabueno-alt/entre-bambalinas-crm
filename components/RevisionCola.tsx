@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
-import { ROL_LABEL, tr } from "@/lib/format";
+import { ROL_LABEL, tr, FUENTE_LABEL } from "@/lib/format";
 
 export type Rev = {
   revision_id: number; fuente: string; fila_id: string; motivo: string; estado: string;
@@ -47,7 +47,7 @@ export default function RevisionCola({ filas }: { filas: Rev[] }) {
       {lista.map((r) => (
         <div key={r.revision_id} className="grid gap-2 rounded-lg border border-zinc-200 bg-white p-3 text-sm md:grid-cols-[1fr_1fr_auto]">
           <div>
-            <div className="text-xs text-zinc-500">{r.fuente === "persona" ? "Merged record" : `Row · ${r.fuente} ${r.fila_id}`}</div>
+            <div className="text-xs text-zinc-500">{r.fuente === "persona" ? "Merged record" : `Row · ${FUENTE_LABEL[r.fuente] ?? r.fuente} ${r.fila_id}`}</div>
             <div className="font-medium">{dato(r.fila_nombre, r.fila_email, r.fila_movil)}</div>
             {r.fila_detalle && <div className="text-xs text-zinc-500">{tr(r.fila_detalle)}</div>}
             {r.fila_persona_id && <Link className="text-xs underline" href={`/personas/${r.fila_persona_id}`}>see their record #{r.fila_persona_id}</Link>}
