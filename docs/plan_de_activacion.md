@@ -11,7 +11,7 @@
 
 ## Más segmentos guardados en la web
 - **Participantes en riesgo de abandono** (`{"tipo":"participantes","en_riesgo":true,"canal":"movil"}`): menos de 5 de los últimos 8 ensayos → llamada de la coordinación.
-- **Participantes embajadores** (`{"tipo":"participantes","embajador_min":5}`): han traído 5 o más entradas con su código → agradecimiento y protagonismo en la difusión.
+- **Participantes embajadores** (`{"tipo":"participantes","embajador_min":10}`): han traído 10 o más entradas con su código → agradecimiento y protagonismo en la difusión.
 - **Público que repitió función** (`{"tipo":"publico","funciones_min":2}`): los más fans → preventa y encuesta.
 - **Candidatos no seleccionados**: invitación a la próxima convocatoria y a las áreas técnicas con pocas solicitudes.
 

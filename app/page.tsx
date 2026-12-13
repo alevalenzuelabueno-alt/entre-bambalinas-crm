@@ -27,7 +27,7 @@ function Tarjeta({ t, v, sub, href }: { t: string; v: ReactNode; sub?: ReactNode
 }
 
 export default async function Inicio() {
-  const [{ data: perf }, { data: eco }, { data: area }, { count: pendientes }, { count: fusionadas }, { data: priv }, { data: ori }] = await Promise.all([
+  const [{ data: perf }, { data: eco }, { data: area }, { count: pendientes }, { count: fusionadas }, { data: priv }, { data: ori }, { data: invitables }] = await Promise.all([
     supabase.from("persona_perfil").select("rol_principal, etapa, consent_comunicaciones, email_norm, es_menor, resultado_casting, fecha_baja, en_riesgo, pct_asistencia_ensayos, num_compras, num_eventos_abiertos"),
     supabase.from("an_economia").select("*").maybeSingle(),
     supabase.from("an_participantes_area").select("*"),
@@ -35,6 +35,7 @@ export default async function Inicio() {
     supabase.from("persona").select("*", { count: "exact", head: true }).not("merged_into", "is", null),
     supabase.from("an_privacidad_resumen").select("*").maybeSingle(),
     supabase.from("an_origen").select("origen, personas, participantes, compradores"),
+    supabase.rpc("contar_segmento", { c: { tipo: "publico", evento_abierto: true, compro: false, canal: "movil" } }),
   ]);
   const ps = (perf ?? []) as P[];
   const total = ps.length;
@@ -149,7 +150,7 @@ export default async function Inicio() {
           <h2 className="font-medium text-amber-900">Para hacer esta semana</h2>
           <ul className="space-y-1 text-sm text-amber-900">
             <li>📞 <Link className="underline" href="/analisis">{enRiesgo} participantes en riesgo</Link> y {part.length - activos.length} bajas por llamar</li>
-            <li>🎟️ <Link className="underline" href="/segmentos">{ps.filter((p) => p.num_eventos_abiertos > 0 && p.num_compras === 0 && !["participante", "equipo"].includes(p.rol_principal)).length} personas</Link> vinieron a un ensayo abierto y no compraron entrada</li>
+            <li>🎟️ <Link className="underline" href="/segmentos">{ps.filter((p) => p.num_eventos_abiertos > 0 && p.num_compras === 0 && !["participante", "equipo"].includes(p.rol_principal)).length} personas</Link> vinieron a un ensayo abierto y no compraron entrada ({n(invitables)} nos dejan escribirles)</li>
             <li>🔍 <Link className="underline" href="/calidad">{pendientes ?? 0} casos</Link> en la cola de revisión de identidades</li>
             <li>🔒 <Link className="underline" href="/privacidad">{n(priv?.menores_sin_autorizacion)} menores sin autorización del tutor</Link> y {n(priv?.participantes_sin_imagen)} participantes que no pueden salir en fotos</li>
           </ul>

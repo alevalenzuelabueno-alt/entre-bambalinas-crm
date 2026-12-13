@@ -90,7 +90,7 @@ export default async function Analisis() {
       <Seccion titulo="2. Participantes: quién viene, quién se está yendo" sub="Solo los 30 jóvenes del musical (el equipo de coordinación va aparte).">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-left text-zinc-500"><tr><th className="py-1">Área</th><th>Personas</th><th className="w-1/3">Asistencia media</th><th>Bajas</th><th>En riesgo</th><th>Menores</th><th>Entradas que traen</th></tr></thead>
+            <thead className="text-left text-zinc-500"><tr><th className="py-1">Área</th><th>Personas</th><th className="w-1/3">Asistencia media (activos)</th><th>Bajas</th><th>En riesgo</th><th>Menores</th><th>Entradas que traen</th></tr></thead>
             <tbody>
               {area.map((a) => (
                 <tr key={a.area} className="border-t border-zinc-100">
@@ -104,7 +104,7 @@ export default async function Analisis() {
             </tbody>
           </table>
         </div>
-        {peorArea && <Idea>El área con peor asistencia es <strong>{peorArea.area}</strong> ({p1(peorArea.asistencia_media)} de media). Ahí se concentra el riesgo de que falte gente el día del estreno.</Idea>}
+        {peorArea && <Idea>El área con peor asistencia entre quienes siguen activos es <strong>{peorArea.area}</strong> ({p1(peorArea.asistencia_media)} de media). Ahí se concentra el riesgo de que falte gente el día del estreno.</Idea>}
 
         <h3 className="pt-2 font-medium">Asistencia en cada ensayo (sobre los participantes que seguían activos)</h3>
         <div className="flex h-40 items-end gap-1">

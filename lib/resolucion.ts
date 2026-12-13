@@ -5,7 +5,7 @@ export const PASOS = [
   { metodos: ["email"], titulo: "Paso 1 · Mismo email", texto: "Email limpio (sin mayúsculas ni espacios) igual y mismo nombre de pila → misma persona. Confianza alta, se une sola." },
   { metodos: ["telefono"], titulo: "Paso 2 · Mismo móvil (sin email)", texto: "Si la fila no tiene email pero el móvil limpio (sin espacios, guiones ni +34) coincide → misma persona. Confianza alta." },
   { metodos: ["telefono_distinto_email"], titulo: "Paso 3 · Mismo móvil, otro email", texto: "Dos fichas con distinto email pero el mismo móvil se fusionan y se marcan para revisar. La ficha perdedora no se borra: apunta a la ganadora." },
-  { metodos: ["revision_nombre"], titulo: "Paso 4 · Solo coincide el nombre", texto: "NO se une. Va a la lista de revisión: puede haber dos «Lucía García» distintas." },
+  { metodos: ["revision_nombre", "revision_manual"], titulo: "Paso 4 · Solo coincide el nombre", texto: "NO se une sola. Va a la cola de revisión (pantalla de Calidad): una persona del equipo decide si es la misma o no. Puede haber dos «Lucía García» distintas." },
   { metodos: ["nuevo_solo_nombre", "sin_identificador"], titulo: "Paso 5 · No coincide nada", texto: "Si al menos hay nombre, se crea una persona aparte. Si no hay ningún dato, la fila se queda sin resolver y se cuenta." },
   { metodos: ["duplicado_exacto"], titulo: "Antes de empezar · Duplicados exactos", texto: "Filas idénticas en la misma fuente (alguien firmó dos veces) se cuentan una sola vez." },
 ];
