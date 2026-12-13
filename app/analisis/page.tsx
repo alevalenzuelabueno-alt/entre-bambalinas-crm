@@ -55,7 +55,7 @@ export default async function Analisis() {
       </div>
 
       {/* ---------------- ORIGEN ---------------- */}
-      <Seccion titulo="1. ¿Cómo nos conoce la gente?" sub="Según el primer contacto de cada persona: lo que contestó en el casting, si compró con el código de un participante o si vino primero a un ensayo abierto.">
+      <Seccion titulo="1. ¿Cómo nos conoce la gente?" sub="Según el PRIMER contacto de cada persona: lo que contestó en el casting, si compró con el código de un participante o si vino primero a un ensayo abierto. Por eso «Ensayo abierto o taller» es menor que el total de gente que vino a uno (sección 3).">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="text-left text-zinc-500"><tr><th className="py-1">Cómo nos conoció</th><th className="w-1/4">Personas</th><th>Participantes</th><th>Compraron</th><th>Entradas</th><th>Gasto</th><th>Con permiso</th></tr></thead>
@@ -63,7 +63,7 @@ export default async function Analisis() {
               {ori.map((o) => (
                 <tr key={o.origen} className="border-t border-zinc-100">
                   <td className="py-1">{o.origen}</td>
-                  <td><Barra valor={n(o.personas)} max={Math.max(...ori.map((x) => n(x.personas)))} color={String(o.origen).startsWith("No lo sabemos") ? "bg-zinc-400" : "bg-violet-500"} /></td>
+                  <td><Barra valor={n(o.personas)} max={Math.max(...ori.map((x) => n(x.personas)))} color={/^(No lo sabemos|Posible duplicado)/.test(String(o.origen)) ? "bg-zinc-400" : "bg-violet-500"} /></td>
                   <td>{o.participantes}</td><td>{p1(o.pct_compra)}</td><td>{o.entradas}</td><td>{eur(n(o.gasto))}</td><td>{o.con_permiso}</td>
                 </tr>
               ))}
@@ -294,7 +294,7 @@ export default async function Analisis() {
       </Seccion>
 
       {/* ---------------- TAREAS ---------------- */}
-      <Seccion titulo="7. Qué hacer con cada persona" sub="Cada ficha tiene una próxima acción automática. Así se reparten.">
+      <Seccion titulo="7. Qué hacer con cada persona" sub="Cada persona tiene UNA sola acción, la más urgente (por ejemplo, una embajadora que se ha dado de baja sale como «Llamar»). Por eso estas cifras no tienen por qué coincidir con los segmentos.">
         <div className="space-y-1">
           {acc.map((a) => (
             <div key={a.accion} className="grid grid-cols-[22rem_1fr] items-center gap-2 text-sm">

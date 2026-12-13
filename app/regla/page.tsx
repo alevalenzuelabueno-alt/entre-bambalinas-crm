@@ -19,8 +19,14 @@ export default async function Regla() {
       </p>
       <p className="rounded-lg bg-white p-4 text-lg">
         De <strong>{total.toLocaleString("es-ES")}</strong> filas de origen salen <strong>{activas}</strong> personas
-        únicas (y <strong>{fusionadas}</strong> fichas fusionadas que siguen existiendo y apuntan a la buena).
+        únicas.
       </p>
+      <div className="rounded-lg border border-zinc-200 bg-white p-4 text-sm text-zinc-700">
+        <strong>Cómo cuadran las cuentas:</strong> {m.nuevo ?? 0} filas crearon persona + {m.nuevo_solo_nombre ?? 0} personas
+        solo con nombre = {(m.nuevo ?? 0) + (m.nuevo_solo_nombre ?? 0)} personas únicas. Las {fusionadas} fichas fusionadas se
+        crearon primero y después se unieron a otra por el móvil: sus filas cuentan en el paso 3 (que tiene {m.telefono_distinto_email ?? 0} filas
+        porque alguna ficha tenía más de una). Las filas del paso 4 sin persona y las del paso 5b no cuentan como personas.
+      </div>
       <ol className="space-y-3">
         {PASOS.map((p) => (
           <li key={p.titulo} className="rounded-lg border border-zinc-200 bg-white p-4">

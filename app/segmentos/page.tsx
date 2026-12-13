@@ -19,6 +19,7 @@ function describir(c: Record<string, unknown>) {
   if (c.asistencia_max !== undefined) p.push(`asistencia ≤ ${c.asistencia_max} %`);
   tri("en_riesgo", "en riesgo", "no en riesgo"); tri("baja", "dados de baja", "activos");
   if (c.embajador_min !== undefined) p.push(`ha traído ≥ ${c.embajador_min} entradas`);
+  if (c.embajador_max !== undefined) p.push(Number(c.embajador_max) === 0 ? "nadie ha usado su código" : `ha traído ≤ ${c.embajador_max} entradas`);
   tri("compro", "ha comprado", "no ha comprado"); tri("evento_abierto", "vino a evento abierto", "no vino a evento abierto");
   if (c.funciones_min !== undefined) p.push(`≥ ${c.funciones_min} funciones`);
   if (c.gasto_min !== undefined) p.push(`gasto ≥ ${c.gasto_min} €`);

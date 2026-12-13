@@ -6,6 +6,7 @@
 --   · si fue comprar con el código de un participante → boca a boca de un participante
 --   · si fue venir a un ensayo abierto o taller → el propio evento
 --   · si fue comprar sin código → no lo sabemos (la plataforma de entradas no lo pregunta)
+--   · si fue firmar en un ensayo normal sin casar con nadie → es un posible duplicado (móvil mal copiado) en revisión
 create or replace view persona_origen with (security_invoker = on) as
 with primera as (
   select distinct on (persona_id) persona_id, tipo, fuente, fila_id, fecha
@@ -15,8 +16,9 @@ select p.persona_id,
     when pr.tipo = 'alta_equipo' then 'Equipo de la compañía'
     when pr.tipo = 'solicitud_casting' then coalesce(c.como_nos_conociste, 'Casting (sin respuesta)')
     when pr.tipo = 'compra_entradas' and e.codigo_promocional is not null then 'Invitación de un participante'
-    when pr.tipo = 'compra_entradas' then 'No lo sabemos (compró entrada)'
+    when pr.tipo = 'compra_entradas' then 'No lo sabemos (compró entrada sin código)'
     when pr.tipo = 'asistencia_evento_abierto' then 'Ensayo abierto o taller'
+    when pr.tipo = 'asistencia_ensayo' then 'Posible duplicado en revisión (firmó en un ensayo)'
     else 'No lo sabemos'
   end origen,
   case

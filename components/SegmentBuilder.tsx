@@ -21,7 +21,7 @@ export const AREAS = ["Interpretación", "Canto", "Baile", "Dirección y ayudant
 const CANALES_CASTING = ["Instagram", "TikTok", "Universidad", "Amigo/a", "Fundación / asociación", "FP", "Evento o charla"];
 const CANALES_COMPRA = ["Web", "Móvil", "Taquilla"];
 const ORIGENES = ["Invitación de un participante", "Ensayo abierto o taller", "Instagram", "TikTok", "Universidad", "Amigo/a",
-  "Fundación / asociación", "FP", "Evento o charla", "No lo sabemos (compró entrada)"];
+  "Fundación / asociación", "FP", "Evento o charla", "No lo sabemos (compró entrada sin código)"];
 const RESULTADOS = ["No seleccionado/a", "No se presentó"];
 
 type Fila = { persona_id: number; nombre: string; rol: string; gasto_eur: number };

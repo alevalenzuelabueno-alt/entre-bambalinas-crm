@@ -27,12 +27,11 @@ function Tarjeta({ t, v, sub, href }: { t: string; v: ReactNode; sub?: ReactNode
 }
 
 export default async function Inicio() {
-  const [{ data: perf }, { data: eco }, { data: area }, { count: pendientes }, { count: fusionadas }, { data: priv }, { data: ori }, { data: invitables }] = await Promise.all([
+  const [{ data: perf }, { data: eco }, { data: area }, { count: pendientes }, { data: priv }, { data: ori }, { data: invitables }] = await Promise.all([
     supabase.from("persona_perfil").select("rol_principal, etapa, consent_comunicaciones, email_norm, es_menor, resultado_casting, fecha_baja, en_riesgo, pct_asistencia_ensayos, num_compras, num_eventos_abiertos"),
     supabase.from("an_economia").select("*").maybeSingle(),
     supabase.from("an_participantes_area").select("*"),
     supabase.from("revision_pendiente").select("*", { count: "exact", head: true }).eq("estado", "pendiente"),
-    supabase.from("persona").select("*", { count: "exact", head: true }).not("merged_into", "is", null),
     supabase.from("an_privacidad_resumen").select("*").maybeSingle(),
     supabase.from("an_origen").select("origen, personas, participantes, compradores"),
     supabase.rpc("contar_segmento", { c: { tipo: "publico", evento_abierto: true, compro: false, canal: "movil" } }),
@@ -70,10 +69,10 @@ export default async function Inicio() {
       </div>
 
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Tarjeta t="Personas registradas" v={total} sub={`personas únicas a partir de 1.504 filas de origen (${fusionadas ?? 0} fichas fusionadas por móvil)`} href="/personas" />
+        <Tarjeta t="Personas registradas" v={total} sub="personas distintas: las 1.504 filas de las fuentes se juntan cuando son la misma persona" href="/personas" />
         <Tarjeta t="Participantes" v={`${activos.length} de ${part.length}`} sub={`siguen activos · ${part.length - activos.length} bajas`} href="/personas?rol=participante" />
-        <Tarjeta t="Personas que compraron entradas" v={`${compradores} personas`} sub={`${n(e.entradas)} entradas · ${eur(n(e.recaudacion))}`} href="/analisis" />
-        <Tarjeta t="Balance de la temporada" v={eur(n(e.balance))} sub={`taquilla menos salas (${eur(n(e.coste_total))})`} href="/analisis" />
+        <Tarjeta t="Personas que compraron entradas" v={`${compradores} personas`} sub={`${n(e.entradas)} entradas · ${eur(n(e.recaudacion))} (incluye participantes, candidatos y equipo que compraron)`} href="/analisis" />
+        <Tarjeta t="Balance de la temporada" v={eur(n(e.balance))} sub={`taquilla (${eur(n(e.recaudacion))}) menos alquiler de salas y auditorio (${eur(n(e.coste_total))})`} href="/analisis" />
       </section>
 
       <section className="grid gap-4 md:grid-cols-3">
@@ -95,6 +94,7 @@ export default async function Inicio() {
 
         <div className="space-y-2 rounded-lg border border-zinc-200 bg-white p-4">
           <h2 className="font-medium">Del casting al escenario</h2>
+          <p className="text-xs text-zinc-500">% sobre los que se apuntaron</p>
           {embudo.map((x) => (
             <div key={x.t} className="space-y-0.5 text-sm">
               <div className="flex justify-between"><span>{x.t}</span><span className="text-zinc-500">{pc(x.v, solicitudes)}</span></div>
@@ -127,11 +127,11 @@ export default async function Inicio() {
               <span className="truncate">{o.origen}</span>
               <Barra valor={n(o.personas)} max={Math.max(...(ori ?? []).map((x) => n(x.personas)))}
                 texto={`${o.personas}${n(o.participantes) ? ` · ${o.participantes} part.` : ""}`}
-                color={String(o.origen).startsWith("No lo sabemos") ? "bg-zinc-400" : "bg-violet-500"} />
+                color={/^(No lo sabemos|Posible duplicado)/.test(String(o.origen)) ? "bg-zinc-400" : "bg-violet-500"} />
             </div>
           ))}
         </div>
-        <p className="text-xs text-zinc-500">Según el primer contacto de cada persona. «part.» = cuántos acabaron siendo participantes.</p>
+        <p className="text-xs text-zinc-500">Según el primer contacto de cada persona (por eso «Ensayo abierto» no coincide con todos los que vinieron a uno: quien se apuntó antes al casting cuenta por su red social). «part.» = cuántos acabaron siendo participantes.</p>
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
@@ -150,7 +150,7 @@ export default async function Inicio() {
           <h2 className="font-medium text-amber-900">Para hacer esta semana</h2>
           <ul className="space-y-1 text-sm text-amber-900">
             <li>📞 <Link className="underline" href="/analisis">{enRiesgo} participantes en riesgo</Link> y {part.length - activos.length} bajas por llamar</li>
-            <li>🎟️ <Link className="underline" href="/segmentos">{ps.filter((p) => p.num_eventos_abiertos > 0 && p.num_compras === 0 && !["participante", "equipo"].includes(p.rol_principal)).length} personas</Link> vinieron a un ensayo abierto y no compraron entrada ({n(invitables)} nos dejan escribirles)</li>
+            <li>🎟️ <Link className="underline" href="/segmentos">{ps.filter((p) => p.num_eventos_abiertos > 0 && p.num_compras === 0 && !["participante", "equipo"].includes(p.rol_principal)).length} personas</Link> vinieron a un ensayo abierto y no compraron entrada ({n(invitables)} con permiso y móvil para invitarles)</li>
             <li>🔍 <Link className="underline" href="/calidad">{pendientes ?? 0} casos</Link> en la cola de revisión de identidades</li>
             <li>🔒 <Link className="underline" href="/privacidad">{n(priv?.menores_sin_autorizacion)} menores sin autorización del tutor</Link> y {n(priv?.participantes_sin_imagen)} participantes que no pueden salir en fotos</li>
           </ul>
