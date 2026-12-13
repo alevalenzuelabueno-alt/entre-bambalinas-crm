@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
-import { ROL_LABEL } from "@/lib/format";
+import { ROL_LABEL, tr } from "@/lib/format";
 
 export type Rev = {
   revision_id: number; fuente: string; fila_id: string; motivo: string; estado: string;
@@ -13,7 +13,7 @@ export type Rev = {
 };
 
 const ESTADO: Record<string, string> = {
-  pendiente: "Pendiente", fusionado: "Fusionada automáticamente", fusionado_manual: "Fusionada a mano", descartado: "Descartada (son distintas)",
+  pendiente: "Pending", fusionado: "Merged automatically", fusionado_manual: "Merged by hand", descartado: "Dismissed (different people)",
 };
 
 export default function RevisionCola({ filas }: { filas: Rev[] }) {
@@ -32,7 +32,7 @@ export default function RevisionCola({ filas }: { filas: Rev[] }) {
 
   const lista = ver === "pendiente" ? filas.filter((f) => f.estado === "pendiente") : filas;
   const dato = (n: string | null, e: string | null, m: string | null) =>
-    [n ?? "(sin nombre)", e, m].filter(Boolean).join(" · ");
+    [n ?? "(no name)", e, m].filter(Boolean).join(" · ");
 
   return (
     <div className="space-y-2">
@@ -40,20 +40,20 @@ export default function RevisionCola({ filas }: { filas: Rev[] }) {
         {(["pendiente", "todas"] as const).map((v) => (
           <button key={v} onClick={() => setVer(v)}
             className={`rounded-full border px-3 py-1 ${ver === v ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-300"}`}>
-            {v === "pendiente" ? `Pendientes (${filas.filter((f) => f.estado === "pendiente").length})` : `Todas (${filas.length})`}
+            {v === "pendiente" ? `Pending (${filas.filter((f) => f.estado === "pendiente").length})` : `All (${filas.length})`}
           </button>
         ))}
       </div>
       {lista.map((r) => (
         <div key={r.revision_id} className="grid gap-2 rounded-lg border border-zinc-200 bg-white p-3 text-sm md:grid-cols-[1fr_1fr_auto]">
           <div>
-            <div className="text-xs text-zinc-500">{r.fuente === "persona" ? "Ficha fusionada" : `Fila · ${r.fuente} ${r.fila_id}`}</div>
+            <div className="text-xs text-zinc-500">{r.fuente === "persona" ? "Merged record" : `Row · ${r.fuente} ${r.fila_id}`}</div>
             <div className="font-medium">{dato(r.fila_nombre, r.fila_email, r.fila_movil)}</div>
-            {r.fila_detalle && <div className="text-xs text-zinc-500">{r.fila_detalle}</div>}
-            {r.fila_persona_id && <Link className="text-xs underline" href={`/personas/${r.fila_persona_id}`}>ver su ficha #{r.fila_persona_id}</Link>}
+            {r.fila_detalle && <div className="text-xs text-zinc-500">{tr(r.fila_detalle)}</div>}
+            {r.fila_persona_id && <Link className="text-xs underline" href={`/personas/${r.fila_persona_id}`}>see their record #{r.fila_persona_id}</Link>}
           </div>
           <div>
-            <div className="text-xs text-zinc-500">¿Es la misma que…?</div>
+            <div className="text-xs text-zinc-500">Same person as…?</div>
             <div className="font-medium">
               <Link className="underline" href={`/personas/${r.persona_candidata_id}`}>#{r.persona_candidata_id}</Link>{" "}
               {dato(r.cand_nombre, r.cand_email, r.cand_movil)}
@@ -64,9 +64,9 @@ export default function RevisionCola({ filas }: { filas: Rev[] }) {
             {r.estado === "pendiente" ? (
               <div className="flex gap-1">
                 <button disabled={ocupado === r.revision_id} onClick={() => decidir(r.revision_id, "fusionar")}
-                  className="rounded bg-emerald-700 px-3 py-1 text-white disabled:opacity-50">Es la misma: fusionar</button>
+                  className="rounded bg-emerald-700 px-3 py-1 text-white disabled:opacity-50">Same person: merge</button>
                 <button disabled={ocupado === r.revision_id} onClick={() => decidir(r.revision_id, "descartar")}
-                  className="rounded border border-zinc-300 px-3 py-1 disabled:opacity-50">Son distintas</button>
+                  className="rounded border border-zinc-300 px-3 py-1 disabled:opacity-50">Different people</button>
               </div>
             ) : (
               <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs">{ESTADO[r.estado] ?? r.estado}</span>

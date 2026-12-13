@@ -4,24 +4,24 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
-import { ETAPAS, ROLES, ROL_LABEL, eur } from "@/lib/format";
+import { ETAPAS, ROLES, ROL_LABEL, ETAPA_LABEL, eur, tr } from "@/lib/format";
 
 type Tipo = "participantes" | "publico" | "candidatos" | "todos";
 type C = Record<string, unknown> & { canal: "email" | "movil"; tipo?: string };
 
 const TIPOS: { id: Tipo; label: string; ayuda: string }[] = [
-  { id: "participantes", label: "Participantes", ayuda: "Los 30 jóvenes del musical: asistencia, área, abandono, público que traen." },
-  { id: "publico", label: "Público y visitantes", ayuda: "Quien compra entradas o viene a eventos abiertos (sin participantes ni equipo)." },
-  { id: "candidatos", label: "Candidatos al casting", ayuda: "Se apuntaron al casting pero no forman parte del musical." },
-  { id: "todos", label: "Todos", ayuda: "Toda la base, por rol y etapa." },
+  { id: "participantes", label: "Participants", ayuda: "The 30 young people in the musical: attendance, area, drop-out, audience they bring." },
+  { id: "publico", label: "Audience & visitors", ayuda: "People who buy tickets or come to open events (excluding participants and team)." },
+  { id: "candidatos", label: "Casting candidates", ayuda: "Applied to the casting but are not part of the musical." },
+  { id: "todos", label: "Everyone", ayuda: "The whole CRM, by role and stage." },
 ];
 
 export const AREAS = ["Interpretación", "Canto", "Baile", "Dirección y ayudantía", "Producción", "Vestuario y caracterización",
   "Escenografía", "Iluminación y sonido", "Comunicación", "Guion y adaptación", "Música (banda)"];
 const CANALES_CASTING = ["Instagram", "TikTok", "Universidad", "Amigo/a", "Fundación / asociación", "FP", "Evento o charla"];
 const CANALES_COMPRA = ["Web", "Móvil", "Taquilla"];
-const ORIGENES = ["Invitación de un participante", "Ensayo abierto o taller", "Instagram", "TikTok", "Universidad", "Amigo/a",
-  "Fundación / asociación", "FP", "Evento o charla", "No lo sabemos (compró entrada sin código)"];
+const ORIGENES = ["Invited by a participant", "Open rehearsal or workshop", "Instagram", "TikTok", "Universidad", "Amigo/a",
+  "Fundación / asociación", "FP", "Evento o charla", "Unknown (bought a ticket without a code)"];
 const RESULTADOS = ["No seleccionado/a", "No se presentó"];
 
 type Fila = { persona_id: number; nombre: string; rol: string; gasto_eur: number };
@@ -77,7 +77,7 @@ export default function SegmentBuilder() {
       <select className="mt-1 block w-full rounded border border-zinc-300 px-2 py-1"
         value={c[k] === undefined ? "" : c[k] ? "si" : "no"}
         onChange={(e) => set(k, e.target.value === "" ? "" : e.target.value === "si")}>
-        <option value="">Da igual</option><option value="si">Sí</option><option value="no">No</option>
+        <option value="">Any</option><option value="si">Yes</option><option value="no">No</option>
       </select>
     </label>
   );
@@ -93,18 +93,18 @@ export default function SegmentBuilder() {
   );
 
   async function guardar() {
-    if (!nombre.trim()) { setMsg("Ponle un nombre al segmento."); return; }
+    if (!nombre.trim()) { setMsg("Give the segment a name."); return; }
     const { error } = await supabase.from("segmento").insert({ nombre: nombre.trim(), criterios });
-    setMsg(error ? `Error: ${error.message}` : "Guardado. Se guarda la regla, no la lista.");
+    setMsg(error ? `Error: ${error.message}` : "Saved. The rule is saved, not the list.");
     if (!error) { setNombre(""); router.refresh(); }
   }
 
   return (
     <div className="space-y-4 rounded-lg border border-zinc-200 bg-white p-4">
-      <h2 className="font-medium">Crear un segmento</h2>
+      <h2 className="font-medium">Create a segment</h2>
 
       <div>
-        <div className="text-sm text-zinc-500">1. ¿A quién quieres hablar?</div>
+        <div className="text-sm text-zinc-500">1. Who do you want to talk to?</div>
         <div className="mt-1 flex flex-wrap gap-2">
           {TIPOS.map((t) => (
             <button key={t.id} onClick={() => cambiarTipo(t.id)}
@@ -116,50 +116,50 @@ export default function SegmentBuilder() {
         <p className="mt-1 text-xs text-zinc-500">{TIPOS.find((t) => t.id === tipo)?.ayuda}</p>
       </div>
 
-      <div className="text-sm text-zinc-500">2. Afina con lo que tiene sentido para ese grupo</div>
+      <div className="text-sm text-zinc-500">2. Narrow it down with what makes sense for that group</div>
       <div className="grid gap-4 md:grid-cols-2">
         {tipo === "participantes" && (<>
-          {grupo("Área (vacío = todas)", checks("areas", AREAS.filter((a) => a !== "Música (banda)"), (a) => a))}
-          {num("asistencia_min", "Asistencia a ensayos mínima (%)", 0, 100)}
-          {num("asistencia_max", "Asistencia a ensayos máxima (%)", 0, 100)}
-          {tri("en_riesgo", "En riesgo (menos de 5 de los últimos 8 ensayos)")}
-          {tri("baja", "Se ha dado de baja")}
-          {num("embajador_min", "Entradas que ha traído con su código (mínimo)")}
-          {tri("menor", "Es menor de edad")}
-          {tri("derechos_imagen", "Ha dado derechos de imagen")}
+          {grupo("Area (empty = all)", checks("areas", AREAS.filter((a) => a !== "Música (banda)"), tr))}
+          {num("asistencia_min", "Minimum rehearsal attendance (%)", 0, 100)}
+          {num("asistencia_max", "Maximum rehearsal attendance (%)", 0, 100)}
+          {tri("en_riesgo", "At risk (fewer than 5 of the last 8 rehearsals)")}
+          {tri("baja", "Has dropped out")}
+          {num("embajador_min", "Tickets brought with their code (minimum)")}
+          {tri("menor", "Is under 18")}
+          {tri("derechos_imagen", "Has given image rights")}
         </>)}
 
         {tipo === "publico" && (<>
-          {grupo("Rol (vacío = todos menos participantes y equipo)", checks("roles", ["publico", "visitante", "candidato"], (r) => ROL_LABEL[r]))}
-          {tri("compro", "Ha comprado entradas")}
-          {tri("evento_abierto", "Ha venido a un ensayo abierto o taller")}
-          {num("funciones_min", "Nº de funciones distintas (mínimo)")}
-          {num("gasto_min", "Gasto total mínimo (€)")}
-          {num("top_gasto_pct", "Solo el top X % por gasto", 1, 100)}
-          {tri("por_codigo", "Compró con el código de un participante")}
-          {grupo("Dónde compra (vacío = da igual)", checks("canales_compra", CANALES_COMPRA, (x) => x))}
-          {grupo("Cómo nos conoció (vacío = da igual)", checks("origenes", ORIGENES, (x) => x))}
+          {grupo("Role (empty = all except participants and team)", checks("roles", ["publico", "visitante", "candidato"], (r) => ROL_LABEL[r]))}
+          {tri("compro", "Has bought tickets")}
+          {tri("evento_abierto", "Has come to an open rehearsal or workshop")}
+          {num("funciones_min", "Number of different shows (minimum)")}
+          {num("gasto_min", "Minimum total spend (€)")}
+          {num("top_gasto_pct", "Only the top X% by spend", 1, 100)}
+          {tri("por_codigo", "Bought with a participant's code")}
+          {grupo("Where they buy (empty = any)", checks("canales_compra", CANALES_COMPRA, tr))}
+          {grupo("How they found us (empty = any)", checks("origenes", ORIGENES, tr))}
         </>)}
 
         {tipo === "candidatos" && (<>
-          {grupo("Resultado del casting (vacío = los dos)", checks("resultados", RESULTADOS, (x) => x))}
-          {grupo("Área que le interesaba", checks("areas_interes", AREAS, (x) => x))}
-          {grupo("Cómo nos conoció", checks("canales_casting", CANALES_CASTING, (x) => x))}
-          {tri("compro", "Aun así compró entradas")}
-          {tri("menor", "Es menor de edad")}
+          {grupo("Casting result (empty = both)", checks("resultados", RESULTADOS, tr))}
+          {grupo("Area they were interested in", checks("areas_interes", AREAS, tr))}
+          {grupo("How they heard about us", checks("canales_casting", CANALES_CASTING, tr))}
+          {tri("compro", "Bought tickets anyway")}
+          {tri("menor", "Is under 18")}
         </>)}
 
         {tipo === "todos" && (<>
-          {grupo("Rol (vacío = todos)", checks("roles", ROLES, (r) => ROL_LABEL[r]))}
-          {grupo("Etapa (vacío = todas)", checks("etapas", ETAPAS, (e) => e))}
-          {grupo("Cómo nos conoció (vacío = da igual)", checks("origenes", ORIGENES, (x) => x))}
+          {grupo("Role (empty = all)", checks("roles", ROLES, (r) => ROL_LABEL[r]))}
+          {grupo("Stage (empty = all)", checks("etapas", ETAPAS, (e) => ETAPA_LABEL[e]))}
+          {grupo("How they found us (empty = any)", checks("origenes", ORIGENES, tr))}
         </>)}
 
         <label className="text-sm">
-          <span className="text-zinc-500">Canal</span>
+          <span className="text-zinc-500">Channel</span>
           <select className="mt-1 block w-full rounded border border-zinc-300 px-2 py-1" value={c.canal}
             onChange={(e) => set("canal", e.target.value)}>
-            <option value="email">Email</option><option value="movil">Móvil (SMS / WhatsApp)</option>
+            <option value="email">Email</option><option value="movil">Mobile (SMS / WhatsApp)</option>
           </select>
         </label>
       </div>
@@ -168,8 +168,8 @@ export default function SegmentBuilder() {
         <div>
           <div className="text-3xl font-semibold">{count === null ? "…" : count === -1 ? "error" : count}</div>
           <div className="max-w-xs text-xs text-zinc-600">
-            personas ahora mismo. Siempre se excluye a quien no ha dado permiso (y a menores sin autorización del tutor) y
-            a quien no tiene el canal elegido. Ese filtro no se puede quitar.
+            people right now. Anyone without permission (and under-18s without guardian authorisation) and anyone
+            without the chosen channel is always excluded. That filter cannot be removed.
           </div>
         </div>
         <ul className="text-sm">
@@ -179,16 +179,16 @@ export default function SegmentBuilder() {
               <span className="text-zinc-500"> · {ROL_LABEL[p.rol] ?? p.rol}{Number(p.gasto_eur) > 0 ? ` · ${eur(Number(p.gasto_eur))}` : ""}</span>
             </li>
           ))}
-          {count !== null && count > muestra.length && <li className="text-zinc-500">… y {count - muestra.length} más</li>}
+          {count !== null && count > muestra.length && <li className="text-zinc-500">… and {count - muestra.length} more</li>}
         </ul>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Nombre del segmento"
+        <input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Segment name"
           className="w-64 rounded border border-zinc-300 px-3 py-2 text-sm" />
-        <button onClick={guardar} className="rounded bg-zinc-900 px-4 py-2 text-sm text-white">Guardar regla</button>
+        <button onClick={guardar} className="rounded bg-zinc-900 px-4 py-2 text-sm text-white">Save rule</button>
         <a href={`/segmentos/export?c=${encodeURIComponent(JSON.stringify(criterios))}`}
-          className="rounded border border-zinc-300 px-4 py-2 text-sm">Descargar CSV</a>
+          className="rounded border border-zinc-300 px-4 py-2 text-sm">Download CSV</a>
         {msg && <span className="text-sm text-zinc-600">{msg}</span>}
       </div>
     </div>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import ConsentBadge from "@/components/ConsentBadge";
-import { ROLES, ROL_LABEL } from "@/lib/format";
+import { ROLES, ROL_LABEL, ETAPA_LABEL } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 const POR_PAGINA = 50;
@@ -35,36 +35,36 @@ export default async function Personas({
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Personas</h1>
+      <h1 className="text-2xl font-semibold">People</h1>
       <form className="flex flex-wrap gap-2" action="/personas">
-        <input name="q" defaultValue={q} placeholder="Buscar por nombre, email o móvil"
+        <input name="q" defaultValue={q} placeholder="Search by name, email or mobile"
           className="w-72 rounded border border-zinc-300 bg-white px-3 py-2 text-sm" />
         <select name="rol" defaultValue={rol} className="rounded border border-zinc-300 bg-white px-3 py-2 text-sm">
-          <option value="">Todos los roles</option>
+          <option value="">All roles</option>
           {ROLES.map((r) => <option key={r} value={r}>{ROL_LABEL[r]}</option>)}
         </select>
-        <button className="rounded bg-zinc-900 px-4 py-2 text-sm text-white">Buscar</button>
+        <button className="rounded bg-zinc-900 px-4 py-2 text-sm text-white">Search</button>
       </form>
       {error && <p className="text-red-600">Error: {error.message}</p>}
-      <p className="text-sm text-zinc-600">{total} personas · página {pagina} de {paginas}</p>
+      <p className="text-sm text-zinc-600">{total} people · page {pagina} of {paginas}</p>
       <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white">
         <table className="w-full text-sm">
           <thead className="bg-zinc-100 text-left text-zinc-600">
             <tr>
-              <th className="px-3 py-2">ID</th><th className="px-3 py-2">Nombre</th><th className="px-3 py-2">Email</th>
-              <th className="px-3 py-2">Móvil</th><th className="px-3 py-2">Rol</th><th className="px-3 py-2">Etapa</th>
-              <th className="px-3 py-2">Consentimiento</th><th className="px-3 py-2">Próxima acción</th>
+              <th className="px-3 py-2">ID</th><th className="px-3 py-2">Name</th><th className="px-3 py-2">Email</th>
+              <th className="px-3 py-2">Mobile</th><th className="px-3 py-2">Role</th><th className="px-3 py-2">Stage</th>
+              <th className="px-3 py-2">Permission</th><th className="px-3 py-2">Next action</th>
             </tr>
           </thead>
           <tbody>
             {(data ?? []).map((p) => (
               <tr key={p.persona_id} className="border-t border-zinc-100 hover:bg-zinc-50">
                 <td className="px-3 py-2 text-zinc-500">#{p.persona_id}</td>
-                <td className="px-3 py-2"><Link className="font-medium underline-offset-2 hover:underline" href={`/personas/${p.persona_id}`}>{p.nombre_mostrar ?? "(sin nombre)"}</Link></td>
+                <td className="px-3 py-2"><Link className="font-medium underline-offset-2 hover:underline" href={`/personas/${p.persona_id}`}>{p.nombre_mostrar ?? "(no name)"}</Link></td>
                 <td className="px-3 py-2">{p.email_norm ?? <span className="text-zinc-400">—</span>}</td>
                 <td className="px-3 py-2">{p.telefono_norm ?? <span className="text-zinc-400">—</span>}</td>
                 <td className="px-3 py-2">{ROL_LABEL[p.rol_principal] ?? p.rol_principal}</td>
-                <td className="px-3 py-2">{p.etapa}</td>
+                <td className="px-3 py-2">{ETAPA_LABEL[p.etapa] ?? p.etapa}</td>
                 <td className="px-3 py-2"><ConsentBadge ok={p.consent_comunicaciones} menor={p.es_menor} /></td>
                 <td className="px-3 py-2 text-xs text-zinc-600">{accionDe.get(p.persona_id) ?? ""}</td>
               </tr>
@@ -73,8 +73,8 @@ export default async function Personas({
         </table>
       </div>
       <div className="flex gap-3 text-sm">
-        {pagina > 1 && <Link href={link(pagina - 1)} className="underline">← Anterior</Link>}
-        {pagina < paginas && <Link href={link(pagina + 1)} className="underline">Siguiente →</Link>}
+        {pagina > 1 && <Link href={link(pagina - 1)} className="underline">← Previous</Link>}
+        {pagina < paginas && <Link href={link(pagina + 1)} className="underline">Next →</Link>}
       </div>
     </div>
   );

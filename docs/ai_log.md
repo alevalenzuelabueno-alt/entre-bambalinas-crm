@@ -1,17 +1,19 @@
-# AI log (borrador: reescríbelo con tus palabras)
+# AI log (draft: rewrite it in your own words)
 
-## Qué pedí y salió bien a la primera
-- Generar datos inventados con errores a propósito y una lista exacta de los errores (la "verdad").
-- Crear las tablas en Supabase y cargar los datos; comprobé que el número de filas coincidía con los archivos.
+## What I asked for and worked first time
+- Generating invented data with deliberate errors and an exact list of those errors (the "ground truth").
+- Creating the tables in Supabase and loading the data; I checked that the row counts matched the files.
 
-## Qué hizo mal con total seguridad y cómo lo pillé
-- La primera regla de identidad fusionó a un padre y a su hijo que se llaman igual (Iker Santana) y comparten el email familiar. Lo vi al comparar el resultado con la lista de verdad. Arreglo: si coinciden email y nombre pero el móvil es distinto, no se fusiona y va a revisión.
-- (Añade aquí lo que veas tú al probar la web.)
+## What it got confidently wrong, and how I caught it
+- The first identity rule merged a father and his son who have the same name (Iker Santana) and share the family email. I spotted it by comparing the result with the ground truth. Fix: if email and name match but the mobile is different, they are not merged and go to review.
+- The "next action" suggested calling a participant who is under 18 without guardian authorisation, and messaging a participant who had not given permission. I caught it while checking the participants list. Fix: contact through the family, or in person at the next rehearsal.
+- Different pages used different definitions for the same thing (e.g. "ambassador" was 5 tickets in one place and 10 in another). I aligned them.
+- (Add what you notice when testing the app.)
 
-## Qué decidí / arreglé yo
-- No guardar la discapacidad en el CRM (dato de salud).
-- Que los menores sin autorización de sus padres no cuenten como "con consentimiento".
-- (Añade tus decisiones.)
+## What I decided / fixed myself
+- Not storing disability in the CRM (health data).
+- Under-18s without authorisation do not count as "with permission".
+- (Add your decisions.)
 
-## Algo que ahora entiendo y antes no
-- (Por ejemplo: por qué el email no puede ser el identificador.)
+## Something I now understand that I didn't before
+- (For example: why the email cannot be the identifier.)

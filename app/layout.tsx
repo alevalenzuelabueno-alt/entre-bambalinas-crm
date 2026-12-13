@@ -4,23 +4,23 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Entre Bambalinas · CRM",
-  description: "CRM de la compañía de teatro musical inclusivo Entre Bambalinas (datos inventados)",
+  description: "CRM for Entre Bambalinas, an inclusive musical theatre company (invented data)",
 };
 
 const links = [
-  { href: "/", label: "Inicio" },
-  { href: "/personas", label: "Personas" },
-  { href: "/analisis", label: "Análisis" },
-  { href: "/segmentos", label: "Segmentos" },
-  { href: "/privacidad", label: "Privacidad" },
-  { href: "/calidad", label: "Calidad de datos" },
-  { href: "/regla", label: "Regla de identidad" },
-  { href: "/proyecto", label: "Sobre el proyecto" },
+  { href: "/", label: "Home" },
+  { href: "/personas", label: "People" },
+  { href: "/analisis", label: "Analysis" },
+  { href: "/segmentos", label: "Segments" },
+  { href: "/privacidad", label: "Privacy" },
+  { href: "/calidad", label: "Data quality" },
+  { href: "/regla", label: "Identity rule" },
+  { href: "/proyecto", label: "About" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="en">
       <body className="min-h-screen bg-zinc-50 text-zinc-900 antialiased">
         <header className="border-b border-zinc-200 bg-white">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </header>
         <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
         <footer className="mx-auto max-w-6xl px-4 pb-8 text-xs text-zinc-500">
-          Todos los datos son inventados. Proyecto individual · Data Driven Marketing · ESIC.
+          All data is invented. Individual project · Data Driven Marketing · ESIC.
         </footer>
       </body>
     </html>

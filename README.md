@@ -1,64 +1,68 @@
 # Entre Bambalinas · CRM
 
-**Web:** https://entre-bambalinas-crm.vercel.app  ·  Todos los datos son inventados.
+**Live app:** https://entre-bambalinas-crm.vercel.app  ·  All data is invented.
 
-## El negocio y el problema
+## The business and the problem
 
-Entre Bambalinas es una compañía de teatro musical donde jóvenes de 16 a 25 años, con y sin discapacidad intelectual, montan juntos un musical completo durante un curso (2025-26: *Mamma Mia*). La misma gente vuelve muchas veces: se apunta al casting, ensaya, viene a los ensayos abiertos, compra entradas para su familia. Pero cada cosa se apunta en un sitio distinto: el **formulario del casting** (Google Forms), las **hojas de firmas** de ensayos y talleres (en papel, sin email) y la **plataforma de entradas**. Sin una fuente única la compañía no sabe que la madre que compró seis entradas es la misma que firmó en el ensayo abierto, no ve quién está dejando de venir a los ensayos, no sabe qué participante trae más público y no sabe a quién puede escribir legalmente (hay menores que necesitan autorización de sus padres). Este CRM une las tres fuentes en **una ficha por persona**, con un identificador propio, sus permisos y todo lo que ha hecho.
+Entre Bambalinas is a musical theatre company where young people aged 16–25, with and without intellectual disabilities, put on a full musical together over one season (2025-26: *Mamma Mia*). The same people keep coming back: they apply to the casting, rehearse, come to open rehearsals and buy tickets for their families. But each of those things is recorded somewhere different: the **casting form** (Google Forms), the **sign-in sheets** for rehearsals and workshops (paper, no email) and the **ticketing platform**. Without a single source, the company cannot tell that the mother who bought six tickets is the same person who signed in at the open rehearsal, cannot see who is dropping out of rehearsals, does not know which participant brings in the most audience, and does not know whom it may legally contact (some under-18s need their parents' authorisation). This CRM joins the three sources into **one record per person**, with its own ID, their permissions and everything they have done.
 
-## El modelo en un dibujo
+## The model in one picture
 
 ```mermaid
 erDiagram
-  persona ||--o{ interaccion : "hace"
-  persona ||--o{ persona_fuente_link : "se formó a partir de"
-  persona ||--o{ participacion : "tiene rol en"
-  persona |o--o| persona : "merged_into (ID fusionado)"
-  persona_fuente_link }o--|| src_casting : "fila"
-  persona_fuente_link }o--|| src_asistencia : "fila"
-  persona_fuente_link }o--|| src_entradas : "fila"
-  persona_fuente_link }o--|| src_equipo : "fila"
-  espacio ||--o{ reserva_espacio : "se reserva"
+  persona ||--o{ interaccion : "does"
+  persona ||--o{ persona_fuente_link : "was built from"
+  persona ||--o{ participacion : "has a role in"
+  persona |o--o| persona : "merged_into (merged ID)"
+  persona_fuente_link }o--|| src_casting : "row"
+  persona_fuente_link }o--|| src_asistencia : "row"
+  persona_fuente_link }o--|| src_entradas : "row"
+  persona_fuente_link }o--|| src_equipo : "row"
+  espacio ||--o{ reserva_espacio : "is booked"
 ```
 
-## La regla de identidad (en 5 líneas)
+Table and column names are in Spanish because the company works in Spanish; the app shows everything in English.
 
-1. **Mismo email** (limpio) y mismo nombre de pila → misma persona. Si el móvil es distinto, no (padre e hijo con el mismo nombre y email).
-2. **Sin email pero mismo móvil** (limpio) → misma persona.
-3. **Mismo móvil con otro email** → se fusiona y se marca para revisar; el ID perdedor sigue existiendo y apunta al ganador.
-4. **Solo coincide el nombre** → no se fusiona nunca: va a la cola de revisión.
-5. **Nada coincide** → persona nueva (o fila sin resolver si no tiene ningún dato).
+## The identity rule (in 5 lines)
 
-De **1.504 filas** de origen: 465 crearon persona, 72 se unieron por email, 918 por móvil, 15 por móvil con otro email (12 fichas fusionadas), 17 eran duplicados exactos, 9 van a revisión por nombre, 3 son personas solo con nombre y 5 no tienen ningún dato → **468 personas únicas**.
+1. **Same clean email** and same first name → same person. If the mobile is different, not (a father and son with the same name and email).
+2. **No email but same clean mobile** → same person.
+3. **Same mobile with another email** → merged and flagged for review; the losing ID still exists and points to the winner.
+4. **Only the name matches** → never merged automatically: it goes to the review queue.
+5. **Nothing matches** → new person (or an unresolved row if it has no data at all).
 
-## Los 6 números de calidad
+From **1,504 source rows**: 465 created a person, 72 joined on email, 918 on mobile, 15 on mobile with another email (12 merged records), 17 were exact duplicates, 9 go to review on name, 3 are name-only people and 5 have no data → **468 unique people**.
 
-| Indicador | Valor |
+## The 6 data-quality numbers
+
+| Indicator | Value |
 |---|---|
-| Personas con email usable | 408 de 468 (87,2 %) |
-| Personas con consentimiento | 277 de 468 (59,2 %) |
-| Filas que eran una persona ya existente | 1.022 de 1.504 (67,9 %) |
-| Filas sin resolver | 14 de 1.504 (0,9 %) |
-| Sin interacción en 24 meses | 0 de 468 (primera temporada) |
-| Sin ningún canal | 3 de 468 (0,6 %) |
+| People with a usable email | 408 of 468 (87.2%) |
+| People who gave permission | 277 of 468 (59.2%) |
+| Rows that were a person we already had | 1,022 of 1,504 (68.0%) |
+| Unresolved rows | 14 of 1,504 (0.9%) |
+| No interaction in 24 months | 0 of 468 (first season) |
+| No channel at all | 3 of 468 (0.6%) |
 
-Los números de la web se calculan en vivo; estos son los del día de la entrega.
+The app calculates these live; these are the figures on submission day.
 
-## Qué hay en la web
+## What is in the app
 
-- **Personas** y **ficha** de cada una, con su próxima acción recomendada (llamar, invitar, agradecer, pedir el email...).
-- **Análisis**: participantes (asistencia por área y por ensayo, riesgo, bajas, embajadores), público y entradas, casting, dinero (salas frente a taquilla), familias y alcance, y reparto de tareas.
-- **Segmentos**: primero eliges a quién hablas (participantes, público, candidatos) y salen solo los filtros que tienen sentido para ese grupo.
-- **Privacidad**: quién no puede salir en fotos, menores sin autorización y dónde dio permiso la gente.
-- **Calidad de datos**: los 6 números, qué fuente mete más errores y la cola de revisión con botones para fusionar o descartar.
-- **Regla de identidad**: los 5 pasos y cuántas filas resolvió cada uno.
+- **Home**: season overview (people, participants, ticket sales, balance, casting funnel, how people found us, to-dos).
+- **People** and each **person's record**, with their recommended next action (call, invite, thank, ask for email...).
+- **Analysis**: how people find us, participants (attendance by area and rehearsal, risk, drop-outs, ambassadors), audience and tickets, casting, money (venues vs box office), families and reach, and tasks.
+- **Segments**: first choose who you are talking to (participants, audience, candidates); only the filters that make sense for that group appear.
+- **Privacy**: who cannot appear in photos, under-18s without authorisation, and where people gave permission.
+- **Data quality**: the 6 numbers, which source brings in most errors, and the review queue with merge / dismiss buttons.
+- **Identity rule**: the 5 steps and how many rows each one resolved.
 
-## Qué construiría después
+## What I would build next
 
-- Que la cola de revisión solo la pueda tocar el equipo (hoy es pública porque es una demo con datos inventados).
-- Ofrecer algo a cambio del email en las hojas de firmas (hoy 53 visitantes solo tienen móvil).
-- Segunda edición: comparar si los participantes y el público repiten.
+- Restrict the review queue to the team (it is public today because this is a demo with invented data).
+- Offer something in exchange for an email on the sign-in sheets (today 53 visitors only have a mobile).
+- Ask «How did you hear about us?» at ticket checkout (today we don't know for 125 buyers).
+- Second season: compare whether participants and audience come back.
 
-## Técnico
+## Technical
 
-Next.js 16 + Supabase (Postgres) + Vercel. SQL en `supabase/` (por orden), datos en `data/`, generador en `scripts/generar_datos.py`, carga en `scripts/cargar_datos.mjs`. Más detalle en `docs/`.
+Next.js 16 + Supabase (Postgres) + Vercel. SQL in `supabase/` (in order), data in `data/`, generator in `scripts/generar_datos.py`, loader in `scripts/cargar_datos.mjs`. More detail in `docs/`.
