@@ -68,9 +68,9 @@ export default async function Inicio() {
       </div>
 
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Tarjeta t="Personas registradas" v={total} sub={`únicas, tras unir 1.504 filas · ${fusionadas ?? 0} fichas fusionadas`} href="/personas" />
+        <Tarjeta t="Personas registradas" v={total} sub={`personas únicas a partir de 1.504 filas de origen (${fusionadas ?? 0} fichas fusionadas por móvil)`} href="/personas" />
         <Tarjeta t="Participantes" v={`${activos.length} de ${part.length}`} sub={`siguen activos · ${part.length - activos.length} bajas`} href="/personas?rol=participante" />
-        <Tarjeta t="Público que compró" v={compradores} sub={`${n(e.entradas)} entradas · ${eur(n(e.recaudacion))}`} href="/analisis" />
+        <Tarjeta t="Personas que compraron entradas" v={`${compradores} personas`} sub={`${n(e.entradas)} entradas · ${eur(n(e.recaudacion))}`} href="/analisis" />
         <Tarjeta t="Balance de la temporada" v={eur(n(e.balance))} sub={`taquilla menos salas (${eur(n(e.coste_total))})`} href="/analisis" />
       </section>
 
@@ -99,7 +99,7 @@ export default async function Inicio() {
               <Barra valor={x.v} max={solicitudes} texto={String(x.v)} color="bg-fuchsia-500" />
             </div>
           ))}
-          <p className="pt-1 text-xs text-zinc-500">Solo entra 1 de cada {Math.round(solicitudes / (part.length || 1))} candidatos.</p>
+          <p className="pt-1 text-xs text-zinc-500">Los {solicitudes - part.length} que no entraron aparecen en la base como «candidatos». Solo entra 1 de cada {Math.round(solicitudes / (part.length || 1))} candidatos.</p>
         </div>
 
         <div className="space-y-2 rounded-lg border border-zinc-200 bg-white p-4">
