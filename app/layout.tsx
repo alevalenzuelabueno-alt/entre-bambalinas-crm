@@ -15,6 +15,7 @@ const links = [
   { href: "/privacidad", label: "Privacidad" },
   { href: "/calidad", label: "Calidad de datos" },
   { href: "/regla", label: "Regla de identidad" },
+  { href: "/proyecto", label: "Sobre el proyecto" },
 ];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
