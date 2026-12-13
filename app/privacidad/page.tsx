@@ -47,7 +47,7 @@ export default async function Privacidad() {
       <section className="space-y-2 rounded-lg border border-zinc-200 bg-white p-4">
         <h2 className="font-medium">Check before publishing or messaging ({(lista ?? []).length})</h2>
         <table className="w-full text-sm">
-          <thead className="text-left text-zinc-500"><tr><th className="py-1">Persona</th><th>Rol</th><th>Aviso</th></tr></thead>
+          <thead className="text-left text-zinc-500"><tr><th className="py-1">Person</th><th>Role</th><th>Note</th></tr></thead>
           <tbody>
             {(lista ?? []).map((p) => (
               <tr key={p.persona_id} className="border-t border-zinc-100">
