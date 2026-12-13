@@ -75,7 +75,10 @@ export default async function Analisis() {
           const totalO = ori.reduce((a, o) => a + n(o.personas), 0);
           const inv = ori.find((o) => o.origen === "Invitación de un participante");
           const redes = ori.filter((o) => ["Instagram", "TikTok"].includes(o.origen));
+          const entOri = ori.reduce((a, o) => a + n(o.entradas), 0);
+          const entTot = fun.reduce((a, f) => a + n(f.entradas), 0);
           return (<>
+            {entTot > entOri && <p className="text-xs text-zinc-500">Suman {entOri} entradas y no {entTot}: las otras {entTot - entOri} se vendieron en taquilla sin ningún dato de quién las compró, así que no tienen persona.</p>}
             <Idea>De <strong>{sinDato}</strong> personas ({p1((100 * sinDato) / (totalO || 1))}) no sabemos cómo nos conocieron: compraron entrada y la plataforma no lo pregunta. Añadir «¿cómo nos has conocido?» al comprar es el cambio más barato para medir de verdad la difusión.</Idea>
             {inv && <Idea>El boca a boca de los participantes trajo a <strong>{inv.personas}</strong> personas nuevas y <strong>{inv.entradas}</strong> entradas ({eur(n(inv.gasto))}). Es el canal de público que mejor funciona y no cuesta nada.</Idea>}
             {redes.length > 0 && <Idea>Instagram y TikTok traen a {redes.reduce((a, o) => a + n(o.personas), 0)} candidatos al casting, pero no convierten igual: {redes.map((o) => `${o.origen} → ${o.participantes} participantes de ${o.personas}`).join(" · ")}.</Idea>}
