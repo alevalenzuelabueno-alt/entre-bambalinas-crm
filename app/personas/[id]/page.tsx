@@ -50,7 +50,7 @@ export default async function FichaPersona({ params }: { params: Promise<{ id: s
   const metricas: [string, ReactNode][] = m
     ? [
         ["Ensayos a los que vino", `${m.num_ensayos} (${m.pct_asistencia_ensayos ?? 0} %)`],
-        ["Eventos abiertos", m.num_eventos_abiertos],
+        ["Eventos abiertos como público", m.num_eventos_abiertos],
         ["Compras", m.num_compras],
         ["Entradas compradas", m.num_entradas],
         ["Gasto total", eur(m.gasto_eur)],

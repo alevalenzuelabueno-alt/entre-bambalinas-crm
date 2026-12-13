@@ -66,7 +66,7 @@ where (rol_principal = 'participante' and not derechos_imagen)
 order by (rol_principal = 'participante') desc, nombre_mostrar;
 
 create or replace view an_consent_fuente with (security_invoker = on) as
-select coalesce(consent_fuente, 'sin permiso') fuente, count(*) personas
+select case when consent_comunicaciones then consent_fuente else 'sin permiso' end fuente, count(*) personas
 from persona where merged_into is null group by 1 order by personas desc;
 
 -- ---------- 3. FAMILIAS Y ALCANCE ----------
