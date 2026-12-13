@@ -26,12 +26,17 @@ b as (
   from persona_perfil pp, u)
 select persona_id,
   case
+    -- participantes: es seguimiento de la actividad (no marketing); si es menor sin autorización, a través de la familia
+    when rol_principal = 'participante' and fecha_baja is not null and falta_tutor then 'Hablar con su familia: se ha dado de baja'
     when rol_principal = 'participante' and fecha_baja is not null then 'Llamar: se ha dado de baja'
+    when rol_principal = 'participante' and en_riesgo and falta_tutor then 'Hablar con su familia: está dejando de venir'
     when rol_principal = 'participante' and en_riesgo then 'Llamar esta semana: está dejando de venir'
     when rol_principal = 'participante' and falta_tutor then 'Pedir autorización al tutor'
     when rol_principal = 'participante' and entradas_traidas_con_su_codigo >= 10 then 'Agradecer: es embajador/a'
-    when rol_principal = 'participante' and entradas_traidas_con_su_codigo = 0 and num_compras = 0 then 'Recordarle su código para familia y amigos'
+    when rol_principal = 'participante' and entradas_traidas_con_su_codigo = 0 and num_compras = 0 and consent_comunicaciones then 'Recordarle su código para familia y amigos'
+    when rol_principal = 'participante' and entradas_traidas_con_su_codigo = 0 and num_compras = 0 then 'Recordarle su código en el próximo ensayo'
     when rol_principal in ('participante', 'equipo') then 'Nada pendiente'
+    -- resto: comunicaciones de marketing, siempre con permiso
     when falta_tutor then 'Pedir autorización al tutor'
     when not consent_comunicaciones and email_norm is null and telefono_norm is null then 'Sin datos de contacto: pedirlos en el próximo evento'
     when not consent_comunicaciones then 'No escribir: no ha dado permiso'
@@ -48,7 +53,8 @@ select persona_id,
     when rol_principal = 'participante' and en_riesgo then 'Ha venido a ' || ensayos_ultimas_8 || ' de los últimos 8 ensayos.'
     when falta_tutor then 'Es menor y no tenemos la autorización de su madre/padre/tutor.'
     when rol_principal = 'participante' and entradas_traidas_con_su_codigo >= 10 then 'Ha traído ' || entradas_traidas_con_su_codigo || ' entradas con su código.'
-    when rol_principal = 'participante' and entradas_traidas_con_su_codigo = 0 and num_compras = 0 then 'Nadie ha comprado entrada con su código.'
+    when rol_principal = 'participante' and entradas_traidas_con_su_codigo = 0 and num_compras = 0 and consent_comunicaciones then 'Nadie ha comprado entrada con su código.'
+    when rol_principal = 'participante' and entradas_traidas_con_su_codigo = 0 and num_compras = 0 then 'Nadie ha comprado entrada con su código. No nos ha dado permiso para mensajes, así que mejor en persona.'
     when rol_principal in ('participante', 'equipo') then ''
     when not consent_comunicaciones and email_norm is null and telefono_norm is null then 'No tenemos ni email ni móvil.'
     when not consent_comunicaciones then 'Tenemos sus datos pero no su permiso.'
@@ -61,8 +67,10 @@ select persona_id,
     when num_compras > 0 then 'Compró para una función.'
     else ''
   end ||
-  case when rol_principal = 'participante' and falta_tutor and (fecha_baja is not null or en_riesgo)
-       then ' Además falta la autorización del tutor.' else '' end motivo
+  case when rol_principal = 'participante' and (fecha_baja is not null or en_riesgo)
+       then case when falta_tutor then ' Es menor sin autorización del tutor: el contacto, a través de su familia.'
+                 else ' Es seguimiento de su participación, no una comunicación de marketing.' end
+       else '' end motivo
 from b;
 
 -- Embajador = 10 o más entradas (igual que la próxima acción)

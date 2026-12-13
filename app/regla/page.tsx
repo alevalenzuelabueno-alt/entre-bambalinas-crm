@@ -21,11 +21,12 @@ export default async function Regla() {
         De <strong>{total.toLocaleString("es-ES")}</strong> filas de origen salen <strong>{activas}</strong> personas
         únicas.
       </p>
-      <div className="rounded-lg border border-zinc-200 bg-white p-4 text-sm text-zinc-700">
-        <strong>Cómo cuadran las cuentas:</strong> {m.nuevo ?? 0} filas crearon persona + {m.nuevo_solo_nombre ?? 0} personas
-        solo con nombre = {(m.nuevo ?? 0) + (m.nuevo_solo_nombre ?? 0)} personas únicas. Las {fusionadas} fichas fusionadas se
-        crearon primero y después se unieron a otra por el móvil: sus filas cuentan en el paso 3 (que tiene {m.telefono_distinto_email ?? 0} filas
-        porque alguna ficha tenía más de una). Las filas del paso 4 sin persona y las del paso 5b no cuentan como personas.
+      <div className="space-y-1 rounded-lg border border-zinc-200 bg-white p-4 text-sm text-zinc-700">
+        <p><strong>Cómo cuadran las cuentas</strong></p>
+        <p>· Filas: todos los pasos de abajo suman las {total.toLocaleString("es-ES")} filas de origen. Cada fila está en un solo paso (los duplicados exactos también son filas, solo que no crean nada).</p>
+        <p>· Personas: {m.nuevo ?? 0} filas crearon persona + {m.nuevo_solo_nombre ?? 0} personas solo con nombre = <strong>{(m.nuevo ?? 0) + (m.nuevo_solo_nombre ?? 0)} personas únicas</strong>.</p>
+        <p>· Las {fusionadas} fichas fusionadas <strong>no</strong> están en esas {activas}: se crearon al principio, pero al ver que tenían el mismo móvil que otra ficha, sus filas pasaron a esa otra (por eso cuentan en el paso 3 y no en «Persona nueva»). Se guardan solo para que su ID antiguo siga llevando a la persona buena.</p>
+        <p>· Las filas del paso 4 y del paso 5b no son personas: esperan revisión o no tienen datos.</p>
       </div>
       <ol className="space-y-3">
         {PASOS.map((p) => (

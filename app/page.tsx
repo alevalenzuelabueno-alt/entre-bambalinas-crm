@@ -149,7 +149,7 @@ export default async function Inicio() {
         <div className="space-y-2 rounded-lg border border-amber-200 bg-amber-50 p-4">
           <h2 className="font-medium text-amber-900">Para hacer esta semana</h2>
           <ul className="space-y-1 text-sm text-amber-900">
-            <li>📞 <Link className="underline" href="/analisis">{enRiesgo} participantes en riesgo</Link> y {part.length - activos.length} bajas por llamar</li>
+            <li>📞 <Link className="underline" href="/analisis">{enRiesgo} participantes en riesgo</Link> y {part.length - activos.length} bajas por contactar</li>
             <li>🎟️ <Link className="underline" href="/segmentos">{ps.filter((p) => p.num_eventos_abiertos > 0 && p.num_compras === 0 && !["participante", "equipo"].includes(p.rol_principal)).length} personas</Link> vinieron a un ensayo abierto y no compraron entrada ({n(invitables)} con permiso y móvil para invitarles)</li>
             <li>🔍 <Link className="underline" href="/calidad">{pendientes ?? 0} casos</Link> en la cola de revisión de identidades</li>
             <li>🔒 <Link className="underline" href="/privacidad">{n(priv?.menores_sin_autorizacion)} menores sin autorización del tutor</Link> y {n(priv?.participantes_sin_imagen)} participantes que no pueden salir en fotos</li>

@@ -119,7 +119,8 @@ export default async function Analisis() {
         <p className="text-xs text-zinc-500">Morado claro: ensayos normales · morado oscuro: técnicos y generales · amarillo: abiertos/talleres. Pasa el ratón por una barra para ver el detalle.</p>
         {peorSesion && <Idea>El peor día fue el <strong>{fecha(peorSesion.fecha)}</strong> ({peorSesion.sesion}): vinieron {peorSesion.vinieron} de {peorSesion.activos}. Los meses de ensayos intensivos (marzo) son cuando se producen las bajas.</Idea>}
 
-        <h3 className="pt-2 font-medium">A quién hay que llamar ({alerta.length})</h3>
+        <h3 className="pt-2 font-medium">A quién hay que contactar ({alerta.length})</h3>
+        <p className="text-xs text-zinc-500">Es seguimiento de su participación, no marketing. Con menores sin autorización del tutor, el contacto va a través de su familia.</p>
         <table className="w-full text-sm">
           <thead className="text-left text-zinc-500"><tr><th className="py-1">Participante</th><th>Área · rol</th><th>Asistencia</th><th>Últimos 8 ensayos</th><th>Situación</th></tr></thead>
           <tbody>
